@@ -1,58 +1,19 @@
-with open("index.html", "r", encoding="utf-8") as f:
-    src = f.read()
-
-# 1. Add a tailored plan for wife (e.g. HIIT 30/10 + Mobilidade & Core) + preview modal/panel support
-old_planos_end = " mundial3010:{nome:'Medley Mundial · 30/10',dias:[['Circuito Global A · 30/10',[{n:'Skater jumps',s:3,r:'30 segundos',d:10},{n:'Hindu push-ups',s:3,r:'30 segundos',d:10},{n:'Cossack squat',s:3,r:'30 segundos',d:10},{n:'Bear crawl',s:3,r:'30 segundos',d:10},{n:'Hollow body hold',s:3,r:'30 segundos',d:10}]],['Circuito Global B · 30/10',[{n:'High knees',s:3,r:'30 segundos',d:10},{n:'Reverse lunges',s:3,r:'30 segundos',d:10},{n:'Diamond push-ups',s:3,r:'30 segundos',d:10},{n:'Inchworm',s:3,r:'30 segundos',d:10},{n:'Flutter kicks',s:3,r:'30 segundos',d:10}]],null,['Mobilidade & Fluxo',[{n:'World greatest stretch',s:2,r:'30 segundos',d:10},{n:'Downward dog',s:2,r:'30 segundos',d:10},{n:'Gato-vaca',s:2,r:'30 segundos',d:10},{n:'Posição da criança',s:2,r:'30 segundos',d:10}]],['Circuito Global A · 30/10',[{n:'Skater jumps',s:3,r:'30 segundos',d:10},{n:'Hindu push-ups',s:3,r:'30 segundos',d:10},{n:'Cossack squat',s:3,r:'30 segundos',d:10},{n:'Bear crawl',s:3,r:'30 segundos',d:10},{n:'Hollow body hold',s:3,r:'30 segundos',d:10}]],null,null]}"
-
-new_planos_end = old_planos_end + """,
- esposa3010:{nome:'Plano Esposa · 30/10 & Core',dias:[['Cardio & Pernas · 30/10',[{n:'Polichinelos',s:3,r:'30 segundos',d:10},{n:'Agachamento',s:3,r:'30 segundos',d:10},{n:'Reverse lunges',s:3,r:'30 segundos',d:10},{n:'Ponte de glúteos',s:3,r:'30 segundos',d:10},{n:'Prancha',s:3,r:'30 segundos',d:10}]],['Core & Fluxo · 30/10',[{n:'Joelhos ao peito',s:3,r:'30 segundos',d:10},{n:'Flexões de joelhos',s:3,r:'30 segundos',d:10},{n:'Bird-dog',s:3,r:'30 segundos',d:10},{n:'Dead bug',s:3,r:'30 segundos',d:10},{n:'Gato-vaca',s:3,r:'30 segundos',d:10}]],null,['Cardio & Pernas · 30/10',[{n:'Polichinelos',s:3,r:'30 segundos',d:10},{n:'Agachamento',s:3,r:'30 segundos',d:10},{n:'Reverse lunges',s:3,r:'30 segundos',d:10},{n:'Ponte de glúteos',s:3,r:'30 segundos',d:10},{n:'Prancha',s:3,r:'30 segundos',d:10}]],['Core & Fluxo · 30/10',[{n:'Joelhos ao peito',s:3,r:'30 segundos',d:10},{n:'Flexões de joelhos',s:3,r:'30 segundos',d:10},{n:'Bird-dog',s:3,r:'30 segundos',d:10},{n:'Dead bug',s:3,r:'30 segundos',d:10},{n:'Gato-vaca',s:3,r:'30 segundos',d:10}]],null,null]}"""
-
-assert old_planos_end in src
-src = src.replace(old_planos_end, new_planos_end, 1)
-
-# 2. Add a live preview button on each exercise row in main screen & inside editor so anyone (e.g., wife) can preview any plan & watch the animated figure before picking/starting
-old_row_end = """${c[j]>=e.s?'<span class="ok">✓</span>':`<small>${c[j]}/${e.s}</small>`}</div>`).join('')}"""
-new_row_end = """${c[j]>=e.s?'<span class="ok">✓</span>':`<small>${c[j]}/${e.s}</small>`}<button class="x" onclick="preverExercicio('${esc(e.n)}','${esc(e.r)}')" aria-label="Pré-visualizar ${esc(e.n)}" title="Ver movimento">👁</button></div>`).join('')}"""
-
-assert old_row_end in src
-src = src.replace(old_row_end, new_row_end, 1)
-
-# Also add preview modal container and JS logic
-modal_html = """<div class="sessao" id="prever" hidden></div>"""
-assert '<div class="sessao" id="sessao" hidden></div>' in src
-src = src.replace('<div class="sessao" id="sessao" hidden></div>', '<div class="sessao" id="sessao" hidden></div>\n' + modal_html, 1)
-
-preview_js = """
-/* ===== Pré-visualização rápida do bonequinho ===== */
-let pRaf=null;
-const $p=document.getElementById('prever');
-function preverExercicio(nome,detalhe=''){
- cancelAnimationFrame(pRaf);
- $p.hidden=false;
- const zonasTxt=(ZONA[nome]||[]).join(' · ')||'Corpo inteiro';
- $p.innerHTML=`<div class="bar"><button class="x" onclick="fecharPreview()" aria-label="Fechar pré-visualização">✕</button><b style="flex:1;font:600 18px var(--head);color:var(--ink);text-align:left">Pré-visualização</b></div>
-  <div class="mid">
-   <svg class="fig" viewBox="0 -34 160 164"><defs><linearGradient id="fgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0b5"/><stop offset="1" stop-color="#e06c44"/></linearGradient></defs>
-   <line x1="6" y1="124" x2="154" y2="124" stroke="rgba(247,239,229,.22)" stroke-width="2"/><g id="fgp-g"></g></svg>
-   <h1>${esc(nome)}</h1>
-   <p>${esc(detalhe|| (TEMPO[nome]?'Exercício por tempo':'Exercício por repetições'))}</p>
-   <span class="chip">${esc(zonasTxt)}</span>
-  </div>
-  <button class="go" onclick="fecharPreview()">Voltar</button>`;
- const P=POSE[nome]||FLEX,g=document.getElementById('fgp-g'),t0=performance.now();
- (function loop(now){
-  const fase=(now-t0)/1000;
-  g.innerHTML=figura(P,(1-Math.cos(fase*Math.PI))/2,nome,fase).replace(/url\(#fg\)/g,'url(#fgp)');
-  pRaf=requestAnimationFrame(loop);
- })(t0);
+{
+  "name": "Brasa · treino em casa",
+  "short_name": "Brasa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#181214",
+  "theme_color": "#181214",
+  "orientation": "portrait",
+  "lang": "pt-PT",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%23181214%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%22256%22%20r%3D%22168%22%20fill%3D%22%23381c19%22/%3E%3Cpath%20d%3D%22M268%20118C225%20175%20162%20212%20162%20292C162%20346%20204%20390%20258%20390C312%20390%20352%20346%20352%20290C352%20246%20324%20214%20302%20192C304%20222%20288%20242%20272%20246C284%20202%20282%20152%20268%20118Z%22%20fill%3D%22%23e06c44%22/%3E%3Cpath%20d%3D%22M260%20228C234%20258%20214%20282%20214%20316C214%20344%20234%20366%20260%20366C286%20366%20306%20344%20306%20314C306%20288%20286%20266%20260%20228Z%22%20fill%3D%22%23f5d0b5%22/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }
-function fecharPreview(){cancelAnimationFrame(pRaf);$p.hidden=true}
-"""
-
-assert "render();" in src
-src = src.replace("render();", preview_js + "\nrender();", 1)
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(src)
-
-print("Adicionada pré-visualização ao vivo do bonequinho e plano Esposa 30/10. Tamanho:", len(src))
