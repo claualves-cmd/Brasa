@@ -1,37 +1,58 @@
-const CACHE_NAME = 'brasa-pwa-v1';
-const CORE_ASSETS = [
-  './',
-  './index.html',
-  './manifest.json'
-];
+with open("index.html", "r", encoding="utf-8") as f:
+    src = f.read()
 
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(CORE_ASSETS))
-  );
-  self.skipWaiting();
-});
+# 1. Add a tailored plan for wife (e.g. HIIT 30/10 + Mobilidade & Core) + preview modal/panel support
+old_planos_end = " mundial3010:{nome:'Medley Mundial · 30/10',dias:[['Circuito Global A · 30/10',[{n:'Skater jumps',s:3,r:'30 segundos',d:10},{n:'Hindu push-ups',s:3,r:'30 segundos',d:10},{n:'Cossack squat',s:3,r:'30 segundos',d:10},{n:'Bear crawl',s:3,r:'30 segundos',d:10},{n:'Hollow body hold',s:3,r:'30 segundos',d:10}]],['Circuito Global B · 30/10',[{n:'High knees',s:3,r:'30 segundos',d:10},{n:'Reverse lunges',s:3,r:'30 segundos',d:10},{n:'Diamond push-ups',s:3,r:'30 segundos',d:10},{n:'Inchworm',s:3,r:'30 segundos',d:10},{n:'Flutter kicks',s:3,r:'30 segundos',d:10}]],null,['Mobilidade & Fluxo',[{n:'World greatest stretch',s:2,r:'30 segundos',d:10},{n:'Downward dog',s:2,r:'30 segundos',d:10},{n:'Gato-vaca',s:2,r:'30 segundos',d:10},{n:'Posição da criança',s:2,r:'30 segundos',d:10}]],['Circuito Global A · 30/10',[{n:'Skater jumps',s:3,r:'30 segundos',d:10},{n:'Hindu push-ups',s:3,r:'30 segundos',d:10},{n:'Cossack squat',s:3,r:'30 segundos',d:10},{n:'Bear crawl',s:3,r:'30 segundos',d:10},{n:'Hollow body hold',s:3,r:'30 segundos',d:10}]],null,null]}"
 
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
-});
+new_planos_end = old_planos_end + """,
+ esposa3010:{nome:'Plano Esposa · 30/10 & Core',dias:[['Cardio & Pernas · 30/10',[{n:'Polichinelos',s:3,r:'30 segundos',d:10},{n:'Agachamento',s:3,r:'30 segundos',d:10},{n:'Reverse lunges',s:3,r:'30 segundos',d:10},{n:'Ponte de glúteos',s:3,r:'30 segundos',d:10},{n:'Prancha',s:3,r:'30 segundos',d:10}]],['Core & Fluxo · 30/10',[{n:'Joelhos ao peito',s:3,r:'30 segundos',d:10},{n:'Flexões de joelhos',s:3,r:'30 segundos',d:10},{n:'Bird-dog',s:3,r:'30 segundos',d:10},{n:'Dead bug',s:3,r:'30 segundos',d:10},{n:'Gato-vaca',s:3,r:'30 segundos',d:10}]],null,['Cardio & Pernas · 30/10',[{n:'Polichinelos',s:3,r:'30 segundos',d:10},{n:'Agachamento',s:3,r:'30 segundos',d:10},{n:'Reverse lunges',s:3,r:'30 segundos',d:10},{n:'Ponte de glúteos',s:3,r:'30 segundos',d:10},{n:'Prancha',s:3,r:'30 segundos',d:10}]],['Core & Fluxo · 30/10',[{n:'Joelhos ao peito',s:3,r:'30 segundos',d:10},{n:'Flexões de joelhos',s:3,r:'30 segundos',d:10},{n:'Bird-dog',s:3,r:'30 segundos',d:10},{n:'Dead bug',s:3,r:'30 segundos',d:10},{n:'Gato-vaca',s:3,r:'30 segundos',d:10}]],null,null]}"""
 
-self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-      return fetch(event.request).then(resp => {
-        if (!resp || resp.status !== 200 || resp.type === 'opaque') return resp;
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy)).catch(() => {});
-        return resp;
-      }).catch(() => caches.match('./index.html'));
-    })
-  );
-});
+assert old_planos_end in src
+src = src.replace(old_planos_end, new_planos_end, 1)
+
+# 2. Add a live preview button on each exercise row in main screen & inside editor so anyone (e.g., wife) can preview any plan & watch the animated figure before picking/starting
+old_row_end = """${c[j]>=e.s?'<span class="ok">✓</span>':`<small>${c[j]}/${e.s}</small>`}</div>`).join('')}"""
+new_row_end = """${c[j]>=e.s?'<span class="ok">✓</span>':`<small>${c[j]}/${e.s}</small>`}<button class="x" onclick="preverExercicio('${esc(e.n)}','${esc(e.r)}')" aria-label="Pré-visualizar ${esc(e.n)}" title="Ver movimento">👁</button></div>`).join('')}"""
+
+assert old_row_end in src
+src = src.replace(old_row_end, new_row_end, 1)
+
+# Also add preview modal container and JS logic
+modal_html = """<div class="sessao" id="prever" hidden></div>"""
+assert '<div class="sessao" id="sessao" hidden></div>' in src
+src = src.replace('<div class="sessao" id="sessao" hidden></div>', '<div class="sessao" id="sessao" hidden></div>\n' + modal_html, 1)
+
+preview_js = """
+/* ===== Pré-visualização rápida do bonequinho ===== */
+let pRaf=null;
+const $p=document.getElementById('prever');
+function preverExercicio(nome,detalhe=''){
+ cancelAnimationFrame(pRaf);
+ $p.hidden=false;
+ const zonasTxt=(ZONA[nome]||[]).join(' · ')||'Corpo inteiro';
+ $p.innerHTML=`<div class="bar"><button class="x" onclick="fecharPreview()" aria-label="Fechar pré-visualização">✕</button><b style="flex:1;font:600 18px var(--head);color:var(--ink);text-align:left">Pré-visualização</b></div>
+  <div class="mid">
+   <svg class="fig" viewBox="0 -34 160 164"><defs><linearGradient id="fgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5d0b5"/><stop offset="1" stop-color="#e06c44"/></linearGradient></defs>
+   <line x1="6" y1="124" x2="154" y2="124" stroke="rgba(247,239,229,.22)" stroke-width="2"/><g id="fgp-g"></g></svg>
+   <h1>${esc(nome)}</h1>
+   <p>${esc(detalhe|| (TEMPO[nome]?'Exercício por tempo':'Exercício por repetições'))}</p>
+   <span class="chip">${esc(zonasTxt)}</span>
+  </div>
+  <button class="go" onclick="fecharPreview()">Voltar</button>`;
+ const P=POSE[nome]||FLEX,g=document.getElementById('fgp-g'),t0=performance.now();
+ (function loop(now){
+  const fase=(now-t0)/1000;
+  g.innerHTML=figura(P,(1-Math.cos(fase*Math.PI))/2,nome,fase).replace(/url\(#fg\)/g,'url(#fgp)');
+  pRaf=requestAnimationFrame(loop);
+ })(t0);
+}
+function fecharPreview(){cancelAnimationFrame(pRaf);$p.hidden=true}
+"""
+
+assert "render();" in src
+src = src.replace("render();", preview_js + "\nrender();", 1)
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(src)
+
+print("Adicionada pré-visualização ao vivo do bonequinho e plano Esposa 30/10. Tamanho:", len(src))
