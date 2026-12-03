@@ -370,9 +370,153 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  outline:3px solid var(--cream);
  outline-offset:2px
 }
+
+/* Vídeo / abertura de entrada da Brasa */
+.intro-splash{
+ position:fixed;
+ inset:0;
+ z-index:40;
+ background:radial-gradient(120% 60% at 50% 25%,rgba(201,100,66,.26) 0%,rgba(111,132,84,.08) 45%,var(--bg) 82%);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-between;
+ align-items:center;
+ padding:max(20px,env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+ text-align:center;
+ transition:opacity .38s ease,visibility .38s ease
+}
+.intro-splash.sair{opacity:0;visibility:hidden;pointer-events:none}
+.intro-splash[hidden]{display:none}
+.intro-top{width:100%;display:flex;justify-content:flex-end}
+.intro-stage{
+ flex:1;
+ width:100%;
+ max-width:440px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:14px
+}
+.intro-media{
+ width:100%;
+ aspect-ratio:16/10;
+ max-height:44vh;
+ border-radius:var(--r-xl);
+ overflow:hidden;
+ border:1px solid var(--line);
+ background:var(--bg-soft);
+ position:relative;
+ box-shadow:0 16px 40px rgba(0,0,0,.35)
+}
+.intro-media video{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block
+}
+.intro-fallback{
+ position:absolute;
+ inset:0;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ background:radial-gradient(circle at 50% 40%,rgba(201,100,66,.28),rgba(35,31,29,.92) 72%)
+}
+.intro-ember{
+ width:74px;
+ height:74px;
+ border-radius:50%;
+ background:var(--g);
+ display:grid;
+ place-items:center;
+ font:700 30px var(--head);
+ color:#231f1d;
+ box-shadow:0 0 28px rgba(201,100,66,.45);
+ animation:brasaPulse 1.8s ease-in-out infinite
+}
+@keyframes brasaPulse{
+ 0%,100%{transform:scale(.96)}
+ 50%{transform:scale(1.05)}
+}
+.intro-frase{
+ font:700 clamp(26px,7vw,36px)/1.12 var(--head);
+ color:var(--ink);
+ margin:0;
+ letter-spacing:-.01em
+}
+.intro-frase span{
+ background:var(--g);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent
+}
+.intro-sub{
+ margin:0;
+ color:var(--mut);
+ font-size:14px
+}
+.intro-acoes{
+ width:100%;
+ max-width:440px;
+ display:flex;
+ gap:8px
+}
+
 </style>
 </head>
 <body>
+<div class="intro-splash" id="intro-splash" hidden role="dialog" aria-label="Introdução da Brasa">
+ <div class="intro-top">
+  <button class="mbtn" type="button" onclick="fecharIntro()">Saltar ▸</button>
+ </div>
+ <div class="intro-stage">
+  <div class="intro-media" id="intro-media">
+   <video id="intro-video" playsinline muted autoplay preload="auto"></video>
+   <div class="intro-fallback" id="intro-fallback" style="background:radial-gradient(circle at 30% 25%,rgba(56,163,165,.28),rgba(87,204,153,.16) 48%,rgba(19,38,47,.94) 85%)">
+    <svg viewBox="0 0 280 150" style="width:100%;height:100%;display:block" aria-hidden="true">
+     <defs>
+      <linearGradient id="va1" x1="0%" y1="0%" x2="100%" y2="100%">
+       <stop offset="0%" stop-color="#38a3a5"/>
+       <stop offset="55%" stop-color="#57cc99"/>
+       <stop offset="100%" stop-color="#80ed99"/>
+      </linearGradient>
+      <linearGradient id="va2" x1="100%" y1="0%" x2="0%" y2="100%">
+       <stop offset="0%" stop-color="#22577a"/>
+       <stop offset="100%" stop-color="#38a3a5"/>
+      </linearGradient>
+     </defs>
+     <circle cx="72" cy="78" r="38" fill="url(#va2)" opacity=".72">
+      <animate attributeName="r" values="34;44;34" dur="2.4s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".55;.85;.55" dur="2.4s" repeatCount="indefinite"/>
+     </circle>
+     <circle cx="195" cy="64" r="32" fill="url(#va1)" opacity=".65">
+      <animate attributeName="r" values="28;39;28" dur="2.1s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values=".5;.82;.5" dur="2.1s" repeatCount="indefinite"/>
+     </circle>
+     <path d="M0,104 Q70,74 140,102 T280,96 L280,150 L0,150 Z" fill="url(#va1)" opacity=".32">
+      <animate attributeName="d" values="M0,104 Q70,74 140,102 T280,96 L280,150 L0,150 Z;M0,96 Q70,122 140,94 T280,106 L280,150 L0,150 Z;M0,104 Q70,74 140,102 T280,96 L280,150 L0,150 Z" dur="2.8s" repeatCount="indefinite"/>
+     </path>
+     <path d="M0,118 Q75,96 150,116 T280,110 L280,150 L0,150 Z" fill="url(#va2)" opacity=".45">
+      <animate attributeName="d" values="M0,118 Q75,96 150,116 T280,110 L280,150 L0,150 Z;M0,112 Q75,130 150,110 T280,120 L280,150 L0,150 Z;M0,118 Q75,96 150,116 T280,110 L280,150 L0,150 Z" dur="2.2s" repeatCount="indefinite"/>
+     </path>
+     <g transform="translate(140,74)">
+      <circle r="24" fill="rgba(19,38,47,.72)" stroke="#80ed99" stroke-width="2"/>
+      <text x="0" y="7" text-anchor="middle" font-size="24">🔥</text>
+     </g>
+    </svg>
+   </div>
+  </div>
+  <h1 class="intro-frase">Vamos lá, <span style="background:linear-gradient(135deg,#80ed99,#38a3a5,#4ea8de);-webkit-background-clip:text;background-clip:text;color:transparent">minha brasa!!</span></h1>
+  <p class="intro-sub">O corpo acende devagar e fica pronto para o treino.</p>
+ </div>
+ <div class="intro-acoes">
+  <button class="sec" type="button" onclick="repetirIntro()">↻ Rever</button>
+  <button class="go" type="button" onclick="fecharIntro()">Entrar no treino</button>
+ </div>
+</div>
 <main id="app"></main>
 <div class="sessao" id="sessao" hidden></div>
 <div class="sessao" id="prever" hidden></div>
@@ -873,7 +1017,73 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+
+/* ===== Vídeo / abertura de entrada ("Vamos lá, minha brasa!!") =====
+   Coloca o teu ficheiro em INTRO_VIDEO_SRC (ex.: 'video/abertura-brasa.mp4').
+   Se ainda não existir o ficheiro, a animação de abertura corre na mesma sem falhar. */
+const INTRO_VIDEO_SRC='video/abertura-brasa.mp4';
+let introTimer=null;
+
+function fecharIntro(){
+ clearTimeout(introTimer);
+ const el=document.getElementById('intro-splash');
+ const vid=document.getElementById('intro-video');
+ if(vid){try{vid.pause()}catch(e){}}
+ if(!el||el.hidden)return;
+ el.classList.add('sair');
+ setTimeout(()=>{el.hidden=true;el.classList.remove('sair')},380);
+}
+
+function repetirIntro(){
+ clearTimeout(introTimer);
+ const el=document.getElementById('intro-splash');
+ const vid=document.getElementById('intro-video');
+ const fb=document.getElementById('intro-fallback');
+ if(!el)return;
+ el.hidden=false;
+ el.classList.remove('sair');
+ if(fb)fb.style.display='flex';
+ if(vid&&INTRO_VIDEO_SRC){
+  vid.style.display='none';
+  vid.src=INTRO_VIDEO_SRC;
+  vid.currentTime=0;
+  vid.play().then(()=>{
+   if(fb)fb.style.display='none';
+   vid.style.display='block';
+  }).catch(()=>{
+   vid.style.display='none';
+   if(fb)fb.style.display='flex';
+  });
+ }
+ introTimer=setTimeout(fecharIntro,3200);
+}
+
+function iniciarIntro(){
+ const el=document.getElementById('intro-splash');
+ const vid=document.getElementById('intro-video');
+ const fb=document.getElementById('intro-fallback');
+ if(!el)return;
+ el.hidden=false;
+ el.classList.remove('sair');
+ if(vid&&INTRO_VIDEO_SRC){
+  vid.style.display='none';
+  vid.addEventListener('loadeddata',()=>{
+   if(fb)fb.style.display='none';
+   vid.style.display='block';
+  },{once:true});
+  vid.addEventListener('error',()=>{
+   vid.style.display='none';
+   if(fb)fb.style.display='flex';
+  },{once:true});
+  vid.addEventListener('ended',()=>fecharIntro(),{once:true});
+  vid.src=INTRO_VIDEO_SRC;
+  vid.play().catch(()=>{});
+ }
+ introTimer=setTimeout(fecharIntro,3200);
+}
+
 render();
+iniciarIntro();
 </script>
 </body>
 </html>
