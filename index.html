@@ -633,6 +633,7 @@ body.locked{overflow:hidden;height:100dvh}
 #sessao{z-index:20}#editor{z-index:30}#prever{z-index:60}
 #prever .fig{width:min(88vw,380px);max-height:46vh}
 .ver-ex{width:auto;padding:0 10px;font-size:13px;font-weight:700}
+.ed .row{flex-wrap:wrap}.ed .row .sts{row-gap:8px}.ed .row .remover{margin-top:4px}
 .ed-banner{background:rgba(128,237,153,.14);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:0 auto 10px;font-size:14px}
 
 /* ===== Aparência: temas de cor (guardados por dispositivo) ===== */
@@ -1081,8 +1082,8 @@ async function carregarFrequency(autoPlay=false){
   }
  }
 }
-function abrirFrequency(){if(estado.fonte==='frequency'&&musicasFrequency.length){listaAberta=true;pintarAudio();return}carregarFrequency(false)}
-function voltarRadios(){estado.fonte='radios';estado.faixa=estado.faixaRadio;audioErro='';guardar();pintarAudio()}
+function abrirFrequency(){audio.pause();aTocando=false;aCarregar=false;audio.removeAttribute('src');audio.load();if(estado.fonte==='frequency'&&musicasFrequency.length){listaAberta=true;pintarAudio();return}carregarFrequency(false)}
+function voltarRadios(){audio.pause();aTocando=false;aCarregar=false;audio.removeAttribute('src');audio.load();estado.fonte='radios';estado.faixa=estado.faixaRadio;audioErro='';guardar();pintarAudio()}
 function carregarFaixa(autoPlay=false){
  const m=faixaAtual();if(!m){pintarAudio();return}
  audioErro='';
