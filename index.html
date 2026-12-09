@@ -687,6 +687,13 @@ html[data-theme="claro"]{--bg:#ffffff;--bg-soft:#f7fbf7;--card:rgba(38,120,90,.0
 .ed-ex-acoes .remover{width:100%;min-height:44px;font-size:14px;font-weight:700}
 .pick{flex-wrap:wrap}.pick .remover,.pick .add{min-height:42px}
 @media (min-width:520px){.ed-ex .sts{grid-template-columns:repeat(3,minmax(0,1fr))}.ed-ex .sts span{grid-template-columns:1fr 36px 34px 36px}.ed-ex .sts button{width:36px;height:38px}}
+
+/* Contadores da sessão */
+.sessao-contadores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.sessao-contador{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:8px 4px;text-align:center}
+.sessao-contador small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.sessao-contador b{display:block;font:700 20px/1.2 var(--head);color:var(--ink)}
+.crono-sub{font-size:13px;color:var(--mut)}
 @media (max-width:430px){
  body{padding-left:12px;padding-right:12px}
  .logo{font-size:24px}
@@ -1247,78 +1254,96 @@ const $s=document.getElementById('sessao');
 function iniciar(){const t=treino(sel);let c=cont(sel);if(c.every((x,j)=>x>=t[1][j].s)){delete estado.feito[chaveProgresso(sel)];guardar();c=cont(sel)}
  const p=[];t[1].forEach((e,j)=>{for(let k=c[j];k<e.s;k++)p.push([j,k])});
  const total=t[1].reduce((a,e)=>a+e.s,0);
- S={p,i:0,fase:'work',t,key:chaveProgresso(sel),n:p.length,total,base:total-p.length,saltadas:0};
+ S={p,i:0,fase:'work',t,key:chaveProgresso(sel),n:p.length,total,base:total-p.length,saltadas:0,decorrido:0,ativoDesde:Date.now(),faseLeft:0,faseDur:0,ultimoBeep:-1,ultimaRep:0};
  pausado=false;$s.hidden=false;atualizarBloqueio();mostrar()}
 function parar(){clearInterval(tm);cancelAnimationFrame(raf)}
 function fechar(){parar();$s.hidden=true;S=null;pausado=false;atualizarBloqueio();render()}
+function fmtTempo(seg){seg=Math.max(0,Math.round(seg));const m=Math.floor(seg/60),x=seg%60;return String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+function infoItem(e){const seg=(String(e.r).match(/(\d+)\s*segundos/i)||[])[1];if(seg)return{segundos:parseInt(seg,10),reps:0,duracao:parseInt(seg,10)};
+ const m=String(e.r).match(/(\d+)/);let reps=m?parseInt(m[1],10):10;if(/por (perna|lado)/i.test(e.r))reps*=2;return{segundos:0,reps,duracao:reps*3}}
+function decorridoAgora(){return S.decorrido+((!pausado&&S.ativoDesde)?(Date.now()-S.ativoDesde)/1000:0)}
+function faltaEstimado(){if(!S||S.fase==='fim')return 0;let falta=Math.max(0,S.faseLeft||0);
+ const inicio=S.fase==='rest'?S.i:S.i+1;
+ if(S.fase==='work'&&S.i<S.n-1)falta+=S.t[1][S.p[S.i][0]].d||30;
+ for(let idx=inicio;idx<S.n;idx++){const e=S.t[1][S.p[idx][0]];falta+=infoItem(e).duracao;if(idx<S.n-1)falta+=e.d||30}
+ return falta}
+function atualizarContadores(){const d=document.getElementById('tempo-decorrido'),f=document.getElementById('tempo-falta');
+ if(d)d.textContent=fmtTempo(decorridoAgora());if(f)f.textContent=fmtTempo(faltaEstimado())}
 function topo(){const feito=S.fase==='fim'?S.total:S.base+S.i;
  const atual=S.fase==='fim'?S.total:Math.min(S.base+S.i+1,S.total);
- return `<div class="bar"><button class="x" onclick="fechar()" aria-label="Fechar">✕</button><i><s style="width:${S.total?Math.round(feito/S.total*100):0}%"></s></i><span>${atual}/${S.total}</span></div>`}
-function saltarSerie(){if(!S||S.fase==='fim')return;parar();pausado=false;S.saltadas++;
+ return `<div class="bar"><button class="x" onclick="fechar()" aria-label="Fechar">✕</button><i><s style="width:${S.total?Math.round(feito/S.total*100):0}%\"></s></i><span>${atual}/${S.total}</span></div>
+ <div class="sessao-contadores" aria-label="Contadores do treino">
+  <div class="sessao-contador"><small>Série</small><b>${atual} de ${S.total}</b></div>
+  <div class="sessao-contador"><small>Cronómetro</small><b id="tempo-decorrido">${fmtTempo(decorridoAgora())}</b></div>
+  <div class="sessao-contador"><small>Falta</small><b id="tempo-falta">${fmtTempo(faltaEstimado())}</b></div>
+ </div>`}
+function saltarSerie(){if(!S||S.fase==='fim')return;parar();pausado=false;S.ativoDesde=Date.now();S.saltadas++;
  if(S.fase==='rest'){S.fase='work';mostrar();return}
  S.i++;if(S.i>=S.n)S.fase='fim';else{S.fase='rest';S.rest=10}mostrar()}
-function saltarExercicio(){if(!S||S.fase==='fim')return;parar();pausado=false;
+function saltarExercicio(){if(!S||S.fase==='fim')return;parar();pausado=false;S.ativoDesde=Date.now();
  const j=S.p[S.i][0];S.saltadas+=S.p.slice(S.i).filter(x=>x[0]===j).length;
  S.p=S.p.filter((x,idx)=>idx<S.i||x[0]!==j);S.n=S.p.length;
  if(S.i>=S.n)S.fase='fim';else S.fase='work';mostrar()}
 function terminarTreino(){if(confirm('Terminar o treino agora? O progresso já feito fica guardado.'))fechar()}
 function alternarPausa(){
- pausado=!pausado;
- const b=document.getElementById('bpausa');
- if(b)b.textContent=pausado?'Retomar':'Pausar';
- const main=document.getElementById('b');
- if(main&&main.disabled)main.textContent=pausado?'Em pausa':'A contar…';
- if(pausado){clearInterval(tm);return}
- if(S.fase==='rest')arrancarTimer(S.restLeft,()=>{if(navigator.vibrate)navigator.vibrate([200,100,200]);beep(880,0.18);S.fase='work';mostrar()},v=>S.restLeft=v);
- else if(S.fase==='work'&&S.segAtivo)arrancarTimer(S.workLeft,()=>{if(navigator.vibrate)navigator.vibrate(300);beep(880,0.18);feita()},v=>S.workLeft=v);
-}
-function arrancarTimer(inicio,aoFim,aoTick){
- clearInterval(tm);
- let r=inicio;
- const n=document.getElementById('n');
- if(n)n.textContent=Math.max(r,0);
- tm=setInterval(()=>{
+ if(pausado){pausado=false;S.ativoDesde=Date.now();const b=document.getElementById('bpausa');if(b)b.textContent='Pausar';arrancarFase();return}
+ pausado=true;S.decorrido=decorridoAgora();S.ativoDesde=0;clearInterval(tm);
+ const b=document.getElementById('bpausa');if(b)b.textContent='Retomar';atualizarContadores()}
+function arrancarFase(){
+ clearInterval(tm);if(!S||pausado||S.fase==='fim')return;
+ const limite=Date.now()+Math.max(0,S.faseLeft)*1000;S.ultimoBeep=-1;
+ const tick=()=>{
   if(pausado)return;
-  r--;
-  if(aoTick)aoTick(r);
-  if(n)n.textContent=Math.max(r,0);
-  if(r>0&&r<=3)beep(r===1?780:620,0.09);
-  if(r<=0){clearInterval(tm);aoFim()}
- },1000);
-}
-function mostrar(){parar();pausado=false;const t=S.t[1];
- if(S.fase==='fim'){beep(980,0.22);const completoSessao=!S.saltadas;
-  $s.innerHTML=`${topo()}<div class="mid"><div style="width:150px">${corpoSVG(zonas())}</div><h1>${completoSessao?'Treino concluído':'Sessão terminada'}</h1><p>${completoSessao?'O mapa de calor já tem este treino.':'Saltaste '+S.saltadas+(S.saltadas===1?' série':' séries')+'. O progresso feito ficou guardado.'}</p></div><button class="go" onclick="fechar()">Fechar</button>`;return}
- const [j,k]=S.p[S.i],e=t[j],seg=(e.r.match(/(\d+)\s*segundos/i)||[])[1];
+  S.faseLeft=Math.max(0,(limite-Date.now())/1000);
+  const n=document.getElementById('n'),sub=document.getElementById('crono-sub');
+  if(S.fase==='work'&&S.reps){
+   const feitas=Math.min(S.reps,Math.floor((S.faseDur-S.faseLeft)/3)+1);
+   if(n)n.textContent=feitas+'/'+S.reps;
+   if(feitas!==S.ultimaRep){S.ultimaRep=feitas;if(feitas>1)beep(540,0.05)}
+   if(sub)sub.textContent='Repetição '+feitas+' de '+S.reps+' · faltam '+Math.ceil(S.faseLeft)+'s desta série';
+  }else{
+   if(n)n.textContent=Math.ceil(S.faseLeft);
+   if(sub&&S.fase==='work')sub.textContent='Faltam '+Math.ceil(S.faseLeft)+' segundos desta série';
+  }
+  atualizarContadores();
+  const inteiro=Math.ceil(S.faseLeft);
+  if(inteiro>0&&inteiro<=3&&inteiro!==S.ultimoBeep){S.ultimoBeep=inteiro;beep(inteiro===1?780:620,0.09)}
+  if(S.faseLeft<=0){clearInterval(tm);
+   if(S.fase==='rest'){if(navigator.vibrate)navigator.vibrate([200,100,200]);beep(880,0.18);S.fase='work';mostrar()}
+   else{if(navigator.vibrate)navigator.vibrate(300);beep(880,0.18);feita()}
+  }
+ };
+ tick();tm=setInterval(tick,200)}
+function mostrar(){parar();pausado=false;if(S&&!S.ativoDesde)S.ativoDesde=Date.now();const t=S.t[1];
+ if(S.fase==='fim'){S.decorrido=decorridoAgora();S.ativoDesde=0;beep(980,0.22);const completoSessao=!S.saltadas;
+  $s.innerHTML=`${topo()}<div class="mid"><div style="width:150px">${corpoSVG(zonas())}</div><h1>${completoSessao?'Treino concluído':'Sessão terminada'}</h1><p>${completoSessao?'O mapa de calor já tem este treino.':'Saltaste '+S.saltadas+(S.saltadas===1?' série':' séries')+'. O progresso feito ficou guardado.'}</p><p><b>Tempo de treino: ${fmtTempo(S.decorrido)}</b></p></div><button class="go" onclick="fechar()">Fechar</button>`;return}
+ const [j,k]=S.p[S.i],e=t[j],info=infoItem(e);
  if(S.fase==='rest'){
   const prox=t[S.p[S.i][0]];
-  S.restLeft=S.rest||30;
-  $s.innerHTML=`${topo()}<div class="mid"><p>Descanso</p><div class="big" id="n">${S.restLeft}</div><p>A seguir: <b>${esc(prox.n)}</b> · série ${S.p[S.i][1]+1} de ${prox.s}</p></div>
+  S.restLeft=S.rest||30;S.faseDur=S.restLeft;S.faseLeft=S.restLeft;S.reps=0;
+  $s.innerHTML=`${topo()}<div class="mid"><p>Descanso</p><div class="big" id="n">${S.restLeft}</div><p>A seguir: <b>${esc(prox.n)}</b> · série ${S.p[S.i][1]+1} de ${prox.s}</p><p class="crono-sub">Depois do descanso, a série começa sozinha.</p></div>
   <div class="btn-row"><button class="sec" id="bpausa" onclick="alternarPausa()">Pausar</button><button class="go" onclick="S.fase='work';mostrar()">Saltar descanso</button></div>
   <div class="btn-row"><button class="sec" onclick="saltarExercicio()">Saltar exercício</button><button class="sec" onclick="terminarTreino()">Terminar treino</button></div>${playerHTML(true)}`;
-  arrancarTimer(S.restLeft,()=>{if(navigator.vibrate)navigator.vibrate([200,100,200]);beep(880,0.18);S.fase='work';mostrar()},v=>S.restLeft=v);
-  return;
+  arrancarFase();return;
  }
- S.segAtivo=seg?parseInt(seg,10):0;
- S.workLeft=S.segAtivo;
+ S.segAtivo=info.segundos;S.reps=info.reps;S.faseDur=info.duracao;S.faseLeft=info.duracao;S.ultimaRep=0;
  $s.innerHTML=`${topo()}
   <div class="arena">
    <div class="stage-fig">
-    <svg class="fig" viewBox="0 -34 160 164"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#80ed99"/><stop offset="1" stop-color="#64dfdf"/></linearGradient></defs>
-     <line x1="6" y1="124" x2="154" y2="124" stroke="rgba(128,237,153,.32)" stroke-width="2"/><g id="fg-g"></g></svg>
+    <svg class="fig" viewBox="0 -34 160 164"><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a9d6e"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+     <line x1="6" y1="124" x2="154" y2="124" stroke="rgba(38,70,83,.28)" stroke-width="2"/><g id="fg-g"></g></svg>
    </div>
    <div style="text-align:center">
     <h1 style="margin:0;font:700 25px/1.15 var(--head)">${esc(e.n)}</h1>
-    <p style="margin:4px 0 0;color:var(--mut);font-size:14px">Série ${k+1} de ${e.s} · ${esc(e.r)}</p>
+    <p style="margin:4px 0 0;color:var(--mut);font-size:14px">Exercício ${j+1} de ${t.length} · Série ${k+1} de ${e.s} · ${esc(e.r)}</p>
    </div>
    <div class="crono-box">
-    <span class="crono-lbl">${seg?'Cronómetro':'Ritmo de série'}</span>
-    <div class="big" id="n" style="font-size:58px;display:${seg?'block':'none'}">${seg||''}</div>
-    ${!seg?`<div style="font:700 20px/1.3 var(--head);color:var(--cream)">${esc(e.r)}</div>`:''}
+    <span class="crono-lbl">${info.reps?'Contador de repetições':'Cronómetro da série'}</span>
+    <div class="big" id="n" style="font-size:58px">${info.reps?'1/'+info.reps:info.segundos}</div>
+    <div class="crono-sub" id="crono-sub">${info.reps?'Segue o contador: 1 repetição a cada 3 segundos.':'A série termina sozinha e passa ao descanso.'}</div>
    </div>
   </div>
-  ${seg?`<div class="btn-row"><button class="sec" id="bpausa" onclick="alternarPausa()" disabled style="opacity:.5">Pausar</button><button class="go" id="b" onclick="contagem(${seg})">▶ Iniciar ${seg}s</button></div>`
-  :`<button class="go" id="b" onclick="feita()">✓ Série feita</button>`}
+  <div class="btn-row"><button class="sec" id="bpausa" onclick="alternarPausa()">Pausar</button><button class="go" id="b" onclick="feita()">✓ Série feita</button></div>
   <div class="btn-row"><button class="sec" onclick="saltarSerie()">Saltar série</button><button class="sec" onclick="saltarExercicio()">Saltar exercício</button><button class="sec" onclick="terminarTreino()">Terminar treino</button></div>
   ${playerHTML(true)}`;
  const P=POSE[e.n]||FLEX,g=document.getElementById('fg-g'),t0=performance.now();
@@ -1329,15 +1354,9 @@ function mostrar(){parar();pausado=false;const t=S.t[1];
   g.innerHTML=figura(P,(1-Math.cos(pAcc*Math.PI))/2,e.n,pAcc);
   raf=requestAnimationFrame(f);
  })(t0);
+ arrancarFase();
 }
-function contagem(s){
- const b=document.getElementById('b');if(b){b.disabled=true;b.style.opacity=.5;b.textContent=pausado?'Em pausa':'A contar…'}
- const bp=document.getElementById('bpausa');if(bp){bp.disabled=false;bp.style.opacity=1;bp.textContent=pausado?'Retomar':'Pausar'}
- S.workLeft=parseInt(s,10);
- beep(660,0.12);
- arrancarTimer(S.workLeft,()=>{if(navigator.vibrate)navigator.vibrate(300);beep(880,0.18);feita()},v=>S.workLeft=v);
-}
-function feita(){clearInterval(tm);pausado=false;const [j,k]=S.p[S.i],t=S.t[1],f=estado.feito[S.key]||(estado.feito[S.key]=t.map(()=>0));
+function feita(){clearInterval(tm);pausado=false;if(S&&!S.ativoDesde)S.ativoDesde=Date.now();const [j,k]=S.p[S.i],t=S.t[1],f=estado.feito[S.key]||(estado.feito[S.key]=t.map(()=>0));
  f[j]=Math.min(t[j].s,(f[j]||0)+1);guardar(); /* saltar não conta como feita */S.i++;if(S.i>=S.n){S.fase='fim'}else{S.fase='rest';S.rest=t[j].d||30}mostrar()}
 
 /* ===== Editor do meu plano: fluxo óbvio em 3 passos ===== */
