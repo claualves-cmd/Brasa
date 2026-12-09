@@ -630,6 +630,9 @@ body.locked{overflow:hidden;height:100dvh}
 .btn-row{flex-wrap:wrap}
 .btn-row .go,.btn-row .sec{flex:1 1 140px;width:auto}
 .sessao .mbar{width:100%;flex-shrink:0}
+#sessao{z-index:20}#editor{z-index:30}#prever{z-index:60}
+#prever .fig{width:min(88vw,380px);max-height:46vh}
+.ver-ex{width:auto;padding:0 10px;font-size:13px;font-weight:700}
 .ed-banner{background:rgba(128,237,153,.14);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:0 auto 10px;font-size:14px}
 
 /* ===== Aparência: temas de cor (guardados por dispositivo) ===== */
@@ -1219,7 +1222,7 @@ function render(){const h=zonas(),t=treino(sel),c=cont(sel);const [sIc,sTxt]=sau
  <nav class="week">${dias.map((d,i)=>`<button class="day ${treino(i)?'t':''} ${completo(i)?'f':''} ${i===sel?'sel':''}" onclick="sel=${i};render()" aria-label="${NOMES[i]} ${d.getDate()}"><small>${NOMES[i]}</small><b>${d.getDate()}</b><i></i></button>`).join('')}</nav>
  <section class="card">${t?`<h2>${esc(t[0])}</h2><p class="d">${esc(nome)} · ${t[1].length} exercícios</p>
   <button class="go" onclick="iniciar()">${c.every((x,j)=>x>=t[1][j].s)?'Repetir treino':c.some(x=>x>0)?'Continuar treino':'Começar treino'}</button>
-  ${t[1].map((e,j)=>`<div class="row"><div class="ic">${ICO[e.n]||'🏃'}</div><div><b>${esc(e.n)}</b><small>${e.s} × ${esc(e.r)} · ${e.d||30}s pausa</small></div>${c[j]>=e.s?'<span class="ok">✓</span>':`<small>${c[j]}/${e.s}</small>`}<button class="x" onclick="preverExercicio('${esc(e.n)}','${esc(e.s+' × '+e.r)}')" aria-label="Pré-visualizar ${esc(e.n)}" title="Ver bonequinho">👁</button></div>`).join('')}`
+  ${t[1].map((e,j)=>`<div class="row"><div class="ic">${ICO[e.n]||'🏃'}</div><div><b>${esc(e.n)}</b><small>${e.s} × ${esc(e.r)} · ${e.d||30}s pausa</small></div>${c[j]>=e.s?'<span class="ok">✓</span>':`<small>${c[j]}/${e.s}</small>`}<button class="x ver-ex" onclick="preverExercicio('${esc(e.n)}','${esc(e.s+' × '+e.r)}')" aria-label="Ver como se faz ${esc(e.n)}" title="Ver como se faz">👁 Ver</button></div>`).join('')}`
   :`<h2>Descanso</h2><p class="d">${esc(nome)}</p><div class="rest">Hoje o corpo reconstrói-se. Caminha, alonga, dorme bem.</div>`}</section>`}
 function mudaPlano(p){estado.plano=p;guardar();render()}
 
@@ -1401,13 +1404,13 @@ function preverExercicio(nome,detalhe=''){
  cancelAnimationFrame(pRaf);
  $p.hidden=false;atualizarBloqueio();
  const zonasTxt=(ZONA[nome]||[]).join(' · ')||'Corpo inteiro';
- $p.innerHTML=`<div class="bar"><button class="x" onclick="fecharPreview()" aria-label="Fechar pré-visualização">✕</button><b style="flex:1;font:600 18px var(--head);color:var(--ink);text-align:left">Pré-visualização</b></div>
+ $p.innerHTML=`<div class="bar"><button class="x" onclick="fecharPreview()" aria-label="Fechar pré-visualização">✕</button><b style="flex:1;font:600 18px var(--head);color:var(--ink);text-align:left">Como se faz</b></div>
   <div class="mid">
    <svg class="fig" viewBox="0 -34 160 164"><defs><linearGradient id="fgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#80ed99"/><stop offset="1" stop-color="#38a3a5"/></linearGradient></defs>
    <line x1="6" y1="124" x2="154" y2="124" stroke="rgba(244,236,225,.22)" stroke-width="2"/><g id="fgp-g"></g></svg>
    <h1>${esc(nome)}</h1>
    <p>${esc(detalhe||(TEMPO[nome]?'Exercício por tempo':'Exercício por repetições'))}</p>
-   <span class="chip">${esc(zonasTxt)}</span>
+   <span class="chip">Trabalha: ${esc(zonasTxt)}</span><p>Segue o bonequinho devagar. Se doer, para e reduz a amplitude.</p>
   </div>
   <button class="go" onclick="fecharPreview()">Voltar</button>`;
  const P=POSE[nome]||FLEX,g=document.getElementById('fgp-g'),t0=performance.now();
