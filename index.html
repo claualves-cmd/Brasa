@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0f232c">
 <title>Brasa · treino em casa</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="manifest.json">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230b2430%22/%3E%3Cpath%20d%3D%22M268%20118C225%20175%20162%20212%20162%20292C162%20346%20204%20390%20258%20390C312%20390%20352%20346%20352%20290C352%20246%20324%20214%20302%20192C304%20222%20288%20242%20272%20246C284%20202%20282%20152%20268%20118Z%22%20fill%3D%22%2357cc99%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -591,6 +591,48 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  gap:8px
 }
 
+
+/* ===== Correções críticas: overlays opacos, mobile seguro, música legível ===== */
+[hidden]{display:none!important}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{width:min(100%,560px)}
+body.locked{overflow:hidden;height:100dvh}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 38px;grid-template-areas:"logo logo" "plan edit";align-items:center}
+.top .logo{grid-area:logo;min-width:0;flex-wrap:wrap}
+.top select{grid-area:plan;min-width:0;width:100%;max-width:none;text-overflow:ellipsis}
+.top .x{grid-area:edit}
+.week{grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{min-width:0;padding-left:2px;padding-right:2px}
+.card,.row,.pick,.mbar{min-width:0;max-width:100%}
+.row>div{min-width:0}
+.sessao,.intro-splash{
+ background-color:var(--bg);
+ background-image:
+  radial-gradient(100% 45% at 20% 0%,rgba(72,202,228,.28) 0%,rgba(72,202,228,0) 62%),
+  radial-gradient(95% 45% at 85% 12%,rgba(255,143,171,.16) 0%,rgba(255,143,171,0) 60%),
+  linear-gradient(var(--bg),var(--bg));
+ isolation:isolate;overflow-y:auto;overscroll-behavior:contain;
+ width:100%;max-width:100vw;left:0;right:0
+}
+.ed>*{width:min(560px,100%)}
+.mtop{display:block}
+.mtrack{margin-bottom:8px}
+.mtrack b,.mtrack small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.mcontrols{display:flex;flex-wrap:wrap;gap:6px}
+.mcontrols .mbtn{flex:1 1 auto;min-height:40px;min-width:0}
+.mstatus{font-size:12px;color:var(--accent-dawn);min-height:1.2em}
+.mitem small{flex-shrink:0}
+.btn-row{flex-wrap:wrap}
+.btn-row .go,.btn-row .sec{flex:1 1 140px;width:auto}
+.sessao .mbar{width:100%;flex-shrink:0}
+.ed-banner{background:rgba(128,237,153,.14);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:0 auto 10px;font-size:14px}
+@media (max-width:430px){
+ body{padding-left:12px;padding-right:12px}
+ .logo{font-size:24px}
+ .card{padding:14px}
+ .sessao{padding-left:12px;padding-right:12px}
+ .mid h1{font-size:24px}
+}
 </style>
 </head>
 <body>
@@ -706,14 +748,15 @@ const PLANOS={
 const NOMES=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 
 /* ===== Rádios nacionais =====
-   Substitui ou completa os URLs HTTPS diretos de stream de cada emissora */
+   Streams HTTPS diretos das emissoras (verificados em 2026-12-09).
+   Se uma emissora mudar o endereço, a app mostra erro e não finge reprodução. */
 const MUSICAS=[
- {titulo:'Antena 1',estilo:'Rádio Nacional · RTP',src:''},
- {titulo:'Antena 3',estilo:'Rádio Nacional · RTP',src:''},
- {titulo:'RFM',estilo:'Rádio Nacional · Música',src:''},
- {titulo:'Rádio Comercial',estilo:'Rádio Nacional · Hits',src:''},
- {titulo:'M80 Rádio',estilo:'Rádio Nacional · Clássicos',src:''},
- {titulo:'Renascença',estilo:'Rádio Nacional · Geral',src:''}
+ {titulo:'Antena 1',estilo:'Rádio Nacional · RTP',src:'https://radiocast.rtp.pt/antena180a.mp3'},
+ {titulo:'Antena 3',estilo:'Rádio Nacional · RTP',src:'https://radiocast.rtp.pt/antena380a.mp3'},
+ {titulo:'RFM',estilo:'Rádio Nacional · Música',src:'https://23603.live.streamtheworld.com/RFMAAC.aac'},
+ {titulo:'Rádio Comercial',estilo:'Rádio Nacional · Hits',src:'https://stream-icy.bauermedia.pt/comercial.aac'},
+ {titulo:'M80 Rádio',estilo:'Rádio Nacional · Clássicos',src:'https://stream-icy.bauermedia.pt/m80.aac'},
+ {titulo:'Renascença',estilo:'Rádio Nacional · Geral',src:'https://22593.live.streamtheworld.com/RADIO_RENASCENCAAAC.aac'}
 ];
 
 /* ===== Biblioteca de exercícios ===== */
@@ -821,7 +864,7 @@ const EXTRA_POSES={
  'Flutter kicks':[[268,165,172,115,115,0],[268,145,168,115,115,0]],
  'Mountain climbers':[[72,252,252,180,120,0],[72,105,225,180,120,0]],
  'Burpees':[[0,180,180,15,15,16],[78,258,258,180,130,0]],
- 'Polichinelos':[[0,175,185,180,180,0],[0,196,174,14,14,14]],
+ 'Polichinelos':[[0,180,180,180,180,0],[0,198,198,18,18,14]],
  'Agachamento com salto':[[32,96,200,125,95,0],[0,178,182,12,12,24]],
  'Joelhos ao peito':[[0,180,180,195,135,2],[0,88,205,150,110,10]],
  'Saltar à corda':[[0,180,180,155,105,0],[0,180,180,155,105,13]],
@@ -842,9 +885,9 @@ function figura(p,t,nome='',fase=0){
  mv=(o,r,l)=>[o[0]+Math.sin(r*Math.PI/180)*l,o[1]-Math.cos(r*Math.PI/180)*l],
  H=[0,0],N=mv(H,a[0],36),C=mv(N,a[0],14),
  K1=mv(H,a[1],26),F1=mv(K1,a[2],25),
- K2=mv(H,a[1]+10,25),F2=mv(K2,a[2]+6,25),
+ K2=mv(H,nome==='Polichinelos'?360-a[1]:a[1]+10,25),F2=mv(K2,nome==='Polichinelos'?360-a[2]:a[2]+6,25),
  E1=mv(N,a[3],20),W1=mv(E1,a[4],18),
- E2=mv(N,a[3]-12,19),W2=mv(E2,a[4]-8,17),
+ E2=mv(N,nome==='Polichinelos'?360-a[3]:a[3]-12,19),W2=mv(E2,nome==='Polichinelos'?360-a[4]:a[4]-8,17),
  ys=[H,N,K1,F1,K2,F2,E1,W1,E2,W2].map(q=>q[1]).concat(C[1]+9),
  xs=[H,N,K1,F1,K2,F2,E1,W1,E2,W2,C].map(q=>q[0]),
  ox=80-(Math.min(...xs)+Math.max(...xs))/2,
@@ -889,8 +932,14 @@ function mont(){
 
 /* ===== Estado ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let estado={plano:'esposa3010',feito:{},som:true,radio:false,faixa:0};
+let estado={plano:'esposa3010',feito:{},som:true,radio:false,faixa:0,introVista:false};
 try{const g=JSON.parse(localStorage.getItem('treino-casa'));if(g&&(PLANOS[g.plano]||g.plano==='meu'))estado={...estado,...g}}catch(e){}
+/* Progresso antigo era só por data (partilhado entre planos): preservar
+   à parte, sem o aplicar a nenhum plano, para não inventar progresso. */
+if(estado.feito&&Object.keys(estado.feito).some(k=>!k.includes('|'))){
+ estado.feitoLegado={...(estado.feitoLegado||{}),...Object.fromEntries(Object.entries(estado.feito).filter(([k])=>!k.includes('|')))};
+ estado.feito=Object.fromEntries(Object.entries(estado.feito).filter(([k])=>k.includes('|')));
+}
 mont();
 const guardar=()=>{try{localStorage.setItem('treino-casa',JSON.stringify(estado))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0'),chave=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -898,8 +947,15 @@ const hoje=new Date();hoje.setHours(0,0,0,0);const hi=(hoje.getDay()+6)%7;
 const dias=[...Array(7)].map((_,i)=>{const d=new Date(hoje);d.setDate(hoje.getDate()-hi+i);return d});
 let sel=hi;
 const treino=i=>PLANOS[estado.plano].dias[i];
-const cont=i=>{const t=treino(i);if(!t)return null;const f=estado.feito[chave(dias[i])]||[];return t[1].map((_,j)=>f[j]||0)};
+const chaveProgresso=i=>estado.plano+'|'+chave(dias[0])+'|'+chave(dias[i]);
+const cont=i=>{const t=treino(i);if(!t)return null;const f=estado.feito[chaveProgresso(i)]||[];return t[1].map((_,j)=>f[j]||0)};
 const completo=i=>{const t=treino(i);return !!t&&cont(i).every((c,j)=>c>=t[1][j].s)};
+
+/* ===== Bloqueio de scroll do fundo com overlay aberto ===== */
+function atualizarBloqueio(){
+ const aberto=['intro-splash','sessao','prever','editor'].some(id=>{const el=document.getElementById(id);return el&&!el.hidden});
+ document.body.classList.toggle('locked',aberto);
+}
 
 /* ===== Sinal sonoro ===== */
 let actx=null;
@@ -916,7 +972,7 @@ function beep(freq=740,dur=0.14){if(!estado.som)return;try{
 /* ===== Música & Rádio (com memória guardada no browser via IndexedDB) ===== */
 const audio=new Audio();
 audio.preload='metadata';
-let aTocando=false,listaAberta=false,audioErro='',musicasLocais=[],dbProm=null;
+let aTocando=false,aCarregar=false,listaAberta=false,audioErro='',musicasLocais=[],dbProm=null;
 function abrirDB(){
  if(dbProm)return dbProm;
  dbProm=new Promise((resolve,reject)=>{
@@ -999,7 +1055,7 @@ function voltarRadios(){
  musicasLocais=[];
  estado.faixa=0;
  audio.pause();
- aTocando=false;
+ aTocando=false;aCarregar=false;
  audio.src='';
  audioErro='';
  pintarAudio();
@@ -1008,8 +1064,8 @@ function carregarFaixa(autoPlay=false){
  const m=faixaAtual();if(!m)return;
  audioErro='';
  if(!m.src){
-  aTocando=false;
-  audioErro='Carrega as tuas músicas na pasta 📁 ou adiciona o link da rádio';
+  aTocando=false;aCarregar=false;
+  audioErro='Stream ainda não configurado — carrega músicas da pasta 📁';
   pintarAudio();
   return;
  }
@@ -1017,7 +1073,8 @@ function carregarFaixa(autoPlay=false){
  if(audio.src!==alvo){audio.src=m.src}
  guardar();
  if(autoPlay){
-  audio.play().then(()=>{aTocando=true;audioErro='';pintarAudio()}).catch(()=>{aTocando=false;audioErro=m.local?'Não foi possível tocar este ficheiro':'Adiciona o link HTTPS do stream desta rádio';pintarAudio()});
+  aCarregar=true;audioErro='';pintarAudio();
+  audio.play().then(()=>{aTocando=true;aCarregar=false;audioErro='';pintarAudio()}).catch(()=>{aTocando=false;aCarregar=false;audioErro=m.local?'Não foi possível tocar este ficheiro':'Não foi possível ligar ao stream — tenta novamente';pintarAudio()});
  }else{pintarAudio()}
 }
 function alternarPlay(){
@@ -1051,22 +1108,28 @@ audio.addEventListener('ended',()=>{
  if(estado.radio||musicasLocais.length>1){proximaFaixa(estado.radio)}
  else{aTocando=false;pintarAudio()}
 });
-audio.addEventListener('pause',()=>{if(!audio.ended){aTocando=false;pintarAudio()}});
-audio.addEventListener('play',()=>{aTocando=true;audioErro='';pintarAudio()});
-audio.addEventListener('error',()=>{if(audio.getAttribute('src')){aTocando=false;audioErro='Erro ao ler o áudio selecionado';pintarAudio()}});
+audio.addEventListener('pause',()=>{if(!audio.ended){aTocando=false;aCarregar=false;pintarAudio()}});
+audio.addEventListener('play',()=>{aTocando=true;aCarregar=false;audioErro='';pintarAudio()});
+audio.addEventListener('waiting',()=>{if(aTocando||aCarregar){aCarregar=true;pintarAudio()}});
+audio.addEventListener('playing',()=>{aTocando=true;aCarregar=false;audioErro='';pintarAudio()});
+audio.addEventListener('error',()=>{if(audio.getAttribute('src')){aTocando=false;aCarregar=false;audioErro='Erro ao ligar ao áudio — tenta novamente ou escolhe outra faixa';pintarAudio()}});
 
 function playerHTML(compact=false){
  const lista=listaAtiva();
  const m=faixaAtual();
  if(!m)return '';
+ const semStream=!m.src;
  return `<div class="mbar ${compact?'compact':''}" data-mbar>
   <div class="mtop">
-   <button class="mbtn play" onclick="alternarPlay()" aria-label="${aTocando?'Pausar música':'Tocar música'}">${aTocando?'❚❚':'▶'} Música</button>
-   <div class="mtrack"><b>${esc(m.titulo)}</b><small>${esc(audioErro||m.estilo)}</small></div>
-   <button class="mbtn" onclick="abrirPastaMusicas()" title="Carregar músicas do dispositivo">📁 Pasta</button>
-   <button class="mbtn ${estado.radio?'on':''}" onclick="alternarRadio()" aria-pressed="${estado.radio}" title="Modo aleatório / contínuo">🔀</button>
-   <button class="mbtn" onclick="proximaFaixa(estado.radio)" aria-label="Faixa seguinte">⏭</button>
-   ${compact?'':`<button class="mbtn" onclick="alternarLista()" aria-expanded="${listaAberta}" aria-label="Lista de músicas">♪</button>`}
+   <div class="mtrack"><b>${esc(m.titulo)}</b><small>${esc(m.estilo)}${semStream?' · sem stream':''}</small></div>
+   <div class="mstatus" role="status" aria-live="polite">${aCarregar?'⏳ A ligar…':esc(audioErro)}</div>
+   <div class="mcontrols">
+    <button class="mbtn play" onclick="alternarPlay()" aria-label="${aTocando?'Pausar música':'Tocar música'}">${aCarregar?'⏳ A ligar':aTocando?'❚❚ Pausa':'▶ Tocar'}</button>
+    <button class="mbtn" onclick="abrirPastaMusicas()" title="Carregar músicas do dispositivo">📁 Pasta</button>
+    <button class="mbtn ${estado.radio?'on':''}" onclick="alternarRadio()" aria-pressed="${estado.radio}" title="Modo aleatório / contínuo">🔀 Aleatório</button>
+    <button class="mbtn" onclick="proximaFaixa(estado.radio)" aria-label="Faixa seguinte">⏭ Seguinte</button>
+    ${compact?'':`<button class="mbtn" onclick="alternarLista()" aria-expanded="${listaAberta}" aria-label="Lista de músicas">♪ Lista</button>`}
+   </div>
   </div>
   ${(!compact&&listaAberta)?`<div class="mlist">
    <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 6px 6px;font-size:12px;color:var(--mut)">
@@ -1076,7 +1139,7 @@ function playerHTML(compact=false){
      <button class="mbtn" style="height:28px;font-size:12px" onclick="abrirPastaMusicas()">+ Carregar</button>
     </div>
    </div>
-   ${lista.map((x,i)=>`<button class="mitem ${i===estado.faixa?'act':''}" onclick="escolherFaixa(${i})"><span><b>${esc(x.titulo)}</b></span><small>${esc(x.estilo)}</small></button>`).join('')}
+   ${lista.map((x,i)=>`<button class="mitem ${i===estado.faixa?'act':''}" onclick="escolherFaixa(${i})"><span><b>${esc(x.titulo)}</b></span><small>${x.src?esc(x.estilo):'sem stream'}</small></button>`).join('')}
   </div>`:''}
  </div>`;
 }
@@ -1112,13 +1175,18 @@ function corpoSVG(h){const z=(n,tag)=>{const v=h[n]||0,planeada=n in h;
  ${z('Pernas','<path d="M128 192C140 232 130 264 124 296C121 326 122 348 120 368L107 368C106 346 105 322 103 296C101 262 102 224 102 194Z"/>')}</svg>`}
 
 /* ===== Ecrã principal ===== */
-function render(){const h=zonas(),t=treino(sel),c=cont(sel);
+function saudacao(){const hr=new Date().getHours();
+ if(hr>=6&&hr<12)return['☀️','Bom dia'];
+ if(hr>=12&&hr<19)return['🌤️','Boa tarde'];
+ if(hr>=19&&hr<23)return['🌙','Boa noite'];
+ return['🌙','Boa noite']}
+function render(){const h=zonas(),t=treino(sel),c=cont(sel);const [sIc,sTxt]=saudacao();
  const total=PLANOS[estado.plano].dias.filter(Boolean).length,feitos=dias.filter((_,i)=>completo(i)).length;
  const nome=dias[sel].toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
  document.getElementById('app').innerHTML=`
- <div class="top"><div class="logo">BRASA <span class="dawn-tag">☀️ 6h · Energia</span></div><select aria-label="Plano" onchange="mudaPlano(this.value)">${Object.entries(PLANOS).map(([k,p])=>`<option value="${k}" ${k===estado.plano?'selected':''}>${esc(p.nome)}</option>`).join('')}</select><button class="x" onclick="abrirEditor()" aria-label="Criar o meu plano">✏️</button></div>
+ <div class="top"><div class="logo">BRASA <span class="dawn-tag">${sIc} ${sTxt}</span></div><select aria-label="Plano" onchange="mudaPlano(this.value)">${Object.entries(PLANOS).map(([k,p])=>`<option value="${k}" ${k===estado.plano?'selected':''}>${esc(p.nome)}</option>`).join('')}</select><button class="x" onclick="abrirEditor()" aria-label="Criar o meu plano">✏️</button></div>
  <section class="corpo">${corpoSVG(h)}<div class="chips">${Object.keys(h).map(z=>`<span class="chip">${esc(z)} <b>${Math.round(h[z]*100)}%</b></span>`).join('')}</div></section>
- <p class="sub">Bom dia, 6h em movimento · ${feitos} de ${total} treinos concluídos esta semana</p>
+ <p class="sub">${sTxt} · ${feitos} de ${total} treinos concluídos esta semana · <button class="mbtn" style="height:28px" onclick="repetirIntro()">↻ Rever intro</button></p>
  ${playerHTML(false)}
  <nav class="week">${dias.map((d,i)=>`<button class="day ${treino(i)?'t':''} ${completo(i)?'f':''} ${i===sel?'sel':''}" onclick="sel=${i};render()" aria-label="${NOMES[i]} ${d.getDate()}"><small>${NOMES[i]}</small><b>${d.getDate()}</b><i></i></button>`).join('')}</nav>
  <section class="card">${t?`<h2>${esc(t[0])}</h2><p class="d">${esc(nome)} · ${t[1].length} exercícios</p>
@@ -1130,16 +1198,30 @@ function mudaPlano(p){estado.plano=p;guardar();render()}
 /* ===== Modo treino ===== */
 let S=null,tm=null,raf=null,pausado=false;
 const $s=document.getElementById('sessao');
-function iniciar(){const t=treino(sel);let c=cont(sel);if(c.every((x,j)=>x>=t[1][j].s)){delete estado.feito[chave(dias[sel])];c=cont(sel)}
+function iniciar(){const t=treino(sel);let c=cont(sel);if(c.every((x,j)=>x>=t[1][j].s)){delete estado.feito[chaveProgresso(sel)];guardar();c=cont(sel)}
  const p=[];t[1].forEach((e,j)=>{for(let k=c[j];k<e.s;k++)p.push([j,k])});
- S={p,i:0,fase:'work',t,key:chave(dias[sel]),n:p.length};pausado=false;$s.hidden=false;mostrar()}
+ const total=t[1].reduce((a,e)=>a+e.s,0);
+ S={p,i:0,fase:'work',t,key:chaveProgresso(sel),n:p.length,total,base:total-p.length,saltadas:0};
+ pausado=false;$s.hidden=false;atualizarBloqueio();mostrar()}
 function parar(){clearInterval(tm);cancelAnimationFrame(raf)}
-function fechar(){parar();$s.hidden=true;S=null;pausado=false;render()}
-function topo(){return `<div class="bar"><button class="x" onclick="fechar()" aria-label="Fechar">✕</button><i><s style="width:${Math.round(S.i/S.n*100)}%"></s></i><span>${Math.min(S.i+1,S.n)}/${S.n}</span></div>`}
+function fechar(){parar();$s.hidden=true;S=null;pausado=false;atualizarBloqueio();render()}
+function topo(){const feito=S.fase==='fim'?S.total:S.base+S.i;
+ const atual=S.fase==='fim'?S.total:Math.min(S.base+S.i+1,S.total);
+ return `<div class="bar"><button class="x" onclick="fechar()" aria-label="Fechar">✕</button><i><s style="width:${S.total?Math.round(feito/S.total*100):0}%"></s></i><span>${atual}/${S.total}</span></div>`}
+function saltarSerie(){if(!S||S.fase==='fim')return;parar();pausado=false;S.saltadas++;
+ if(S.fase==='rest'){S.fase='work';mostrar();return}
+ S.i++;if(S.i>=S.n)S.fase='fim';else{S.fase='rest';S.rest=10}mostrar()}
+function saltarExercicio(){if(!S||S.fase==='fim')return;parar();pausado=false;
+ const j=S.p[S.i][0];S.saltadas+=S.p.slice(S.i).filter(x=>x[0]===j).length;
+ S.p=S.p.filter((x,idx)=>idx<S.i||x[0]!==j);S.n=S.p.length;
+ if(S.i>=S.n)S.fase='fim';else S.fase='work';mostrar()}
+function terminarTreino(){if(confirm('Terminar o treino agora? O progresso já feito fica guardado.'))fechar()}
 function alternarPausa(){
  pausado=!pausado;
  const b=document.getElementById('bpausa');
  if(b)b.textContent=pausado?'Retomar':'Pausar';
+ const main=document.getElementById('b');
+ if(main&&main.disabled)main.textContent=pausado?'Em pausa':'A contar…';
  if(pausado){clearInterval(tm);return}
  if(S.fase==='rest')arrancarTimer(S.restLeft,()=>{if(navigator.vibrate)navigator.vibrate([200,100,200]);beep(880,0.18);S.fase='work';mostrar()},v=>S.restLeft=v);
  else if(S.fase==='work'&&S.segAtivo)arrancarTimer(S.workLeft,()=>{if(navigator.vibrate)navigator.vibrate(300);beep(880,0.18);feita()},v=>S.workLeft=v);
@@ -1159,13 +1241,15 @@ function arrancarTimer(inicio,aoFim,aoTick){
  },1000);
 }
 function mostrar(){parar();pausado=false;const t=S.t[1];
- if(S.fase==='fim'){beep(980,0.22);$s.innerHTML=`${topo()}<div class="mid"><div style="width:150px">${corpoSVG(zonas())}</div><h1>Treino concluído</h1><p>O mapa de calor já tem este treino.</p></div><button class="go" onclick="fechar()">Fechar</button>`;return}
+ if(S.fase==='fim'){beep(980,0.22);const completoSessao=!S.saltadas;
+  $s.innerHTML=`${topo()}<div class="mid"><div style="width:150px">${corpoSVG(zonas())}</div><h1>${completoSessao?'Treino concluído':'Sessão terminada'}</h1><p>${completoSessao?'O mapa de calor já tem este treino.':'Saltaste '+S.saltadas+(S.saltadas===1?' série':' séries')+'. O progresso feito ficou guardado.'}</p></div><button class="go" onclick="fechar()">Fechar</button>`;return}
  const [j,k]=S.p[S.i],e=t[j],seg=(e.r.match(/(\d+)\s*segundos/i)||[])[1];
  if(S.fase==='rest'){
   const prox=t[S.p[S.i][0]];
   S.restLeft=S.rest||30;
   $s.innerHTML=`${topo()}<div class="mid"><p>Descanso</p><div class="big" id="n">${S.restLeft}</div><p>A seguir: <b>${esc(prox.n)}</b> · série ${S.p[S.i][1]+1} de ${prox.s}</p></div>
-  <div class="btn-row"><button class="sec" id="bpausa" onclick="alternarPausa()">Pausar</button><button class="go" onclick="S.fase='work';mostrar()">Saltar descanso</button></div>${playerHTML(true)}`;
+  <div class="btn-row"><button class="sec" id="bpausa" onclick="alternarPausa()">Pausar</button><button class="go" onclick="S.fase='work';mostrar()">Saltar descanso</button></div>
+  <div class="btn-row"><button class="sec" onclick="saltarExercicio()">Saltar exercício</button><button class="sec" onclick="terminarTreino()">Terminar treino</button></div>${playerHTML(true)}`;
   arrancarTimer(S.restLeft,()=>{if(navigator.vibrate)navigator.vibrate([200,100,200]);beep(880,0.18);S.fase='work';mostrar()},v=>S.restLeft=v);
   return;
  }
@@ -1187,8 +1271,9 @@ function mostrar(){parar();pausado=false;const t=S.t[1];
     ${!seg?`<div style="font:700 20px/1.3 var(--head);color:var(--cream)">${esc(e.r)}</div>`:''}
    </div>
   </div>
-  ${seg?`<div class="btn-row"><button class="sec" id="bpausa" onclick="alternarPausa()">Pausar</button><button class="go" id="b" onclick="contagem(${seg})">▶ Iniciar ${seg}s</button></div>`
+  ${seg?`<div class="btn-row"><button class="sec" id="bpausa" onclick="alternarPausa()" disabled style="opacity:.5">Pausar</button><button class="go" id="b" onclick="contagem(${seg})">▶ Iniciar ${seg}s</button></div>`
   :`<button class="go" id="b" onclick="feita()">✓ Série feita</button>`}
+  <div class="btn-row"><button class="sec" onclick="saltarSerie()">Saltar série</button><button class="sec" onclick="saltarExercicio()">Saltar exercício</button><button class="sec" onclick="terminarTreino()">Terminar treino</button></div>
   ${playerHTML(true)}`;
  const P=POSE[e.n]||FLEX,g=document.getElementById('fg-g'),t0=performance.now();
  let pAcc=0,lastNow=t0;
@@ -1200,20 +1285,23 @@ function mostrar(){parar();pausado=false;const t=S.t[1];
  })(t0);
 }
 function contagem(s){
- const b=document.getElementById('b');if(b){b.disabled=true;b.style.opacity=.5;b.textContent='A contar...'}
+ const b=document.getElementById('b');if(b){b.disabled=true;b.style.opacity=.5;b.textContent=pausado?'Em pausa':'A contar…'}
+ const bp=document.getElementById('bpausa');if(bp){bp.disabled=false;bp.style.opacity=1;bp.textContent=pausado?'Retomar':'Pausar'}
  S.workLeft=parseInt(s,10);
  beep(660,0.12);
  arrancarTimer(S.workLeft,()=>{if(navigator.vibrate)navigator.vibrate(300);beep(880,0.18);feita()},v=>S.workLeft=v);
 }
 function feita(){clearInterval(tm);pausado=false;const [j,k]=S.p[S.i],t=S.t[1],f=estado.feito[S.key]||(estado.feito[S.key]=t.map(()=>0));
- f[j]=Math.max(f[j],k+1);guardar();S.i++;if(S.i>=S.n){S.fase='fim'}else{S.fase='rest';S.rest=t[j].d||30}mostrar()}
+ f[j]=Math.min(t[j].s,(f[j]||0)+1);guardar(); /* saltar não conta como feita */S.i++;if(S.i>=S.n){S.fase='fim'}else{S.fase='rest';S.rest=t[j].d||30}mostrar()}
 
 /* ===== Editor do meu plano ===== */
 const $e=document.getElementById('editor');let ed={};
-function abrirEditor(){if(!estado.meu)estado.meu={dias:NOMES.map(n=>({n:'Treino '+n,ex:[]}))};ed={dia:sel,cat:'Pernas',add:false};$e.hidden=false;edR()}
+function abrirEditor(){if(!estado.meu)estado.meu={dias:NOMES.map(n=>({n:'Treino '+n,ex:[]}))};ed={dia:sel,cat:'Pernas',add:false};$e.hidden=false;atualizarBloqueio();edR()}
 function edR(){guardar();const D=estado.meu.dias[ed.dia],cats=[...new Set(LIB.map(l=>l[1]))];
- $e.innerHTML=`<div class="bar"><button class="x" onclick="edFim()" aria-label="Concluir">✓</button><b style="flex:1;font:600 20px var(--head);color:var(--ink);text-align:left">O meu plano</b></div>
- <nav class="week" style="margin:14px auto">${estado.meu.dias.map((d,i)=>`<button class="day ${d.ex.length?'t':''} ${i===ed.dia?'sel':''}" onclick="ed.dia=${i};ed.add=false;edR()"><small>${NOMES[i]}</small><i></i></button>`).join('')}</nav>
+ const diaNome=dias[ed.dia].toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
+ $e.innerHTML=`<div class="bar"><button class="x" onclick="edFim()" aria-label="Concluir">✓</button><b style="flex:1;font:600 20px var(--head);color:var(--ink);text-align:left">O meu plano · ${NOMES[ed.dia]}</b></div>
+ <nav class="week" style="margin:14px auto">${estado.meu.dias.map((d,i)=>`<button class="day ${d.ex.length?'t':''} ${i===ed.dia?'sel':''}" aria-pressed="${i===ed.dia}" aria-label="Editar ${NOMES[i]}" onclick="ed.dia=${i};ed.add=false;edR()"><small>${NOMES[i]}</small><i></i></button>`).join('')}</nav>
+ <p class="ed-banner">A editar: <b>${esc(diaNome)}</b>${ed.dia===sel?' (dia selecionado no ecrã principal)':''}. As alterações abaixo são só deste dia.</p>
  <input class="inp" value="${esc(D.n)}" oninput="estado.meu.dias[ed.dia].n=this.value" aria-label="Nome do treino">
  ${D.ex.length?D.ex.map((e,j)=>`<div class="row"><div class="ic">${ICO[e.n]||'🏃'}</div><div><b>${esc(e.n)}</b>
   <div class="sts"><span>Séries <button onclick="edAj(${j},'s',-1)">−</button><b>${e.s}</b><button onclick="edAj(${j},'s',1)">+</button></span>
@@ -1230,14 +1318,14 @@ function edAj(j,k,dl){const e=estado.meu.dias[ed.dia].ex[j];
  e[k]=Math.max(mn,Math.min(mx,e[k]+dl));edR()}
 function edAdd(n){estado.meu.dias[ed.dia].ex.push({n,s:3,v:TEMPO[n]?30:12,d:TEMPO[n]?30:45});edR()}
 function edDel(j){estado.meu.dias[ed.dia].ex.splice(j,1);edR()}
-function edFim(){$e.hidden=true;estado.plano='meu';mont();guardar();render()}
+function edFim(){$e.hidden=true;estado.plano='meu';sel=ed.dia;mont();guardar();atualizarBloqueio();render()}
 
 /* ===== Pré-visualização ao vivo do bonequinho ===== */
 let pRaf=null;
 const $p=document.getElementById('prever');
 function preverExercicio(nome,detalhe=''){
  cancelAnimationFrame(pRaf);
- $p.hidden=false;
+ $p.hidden=false;atualizarBloqueio();
  const zonasTxt=(ZONA[nome]||[]).join(' · ')||'Corpo inteiro';
  $p.innerHTML=`<div class="bar"><button class="x" onclick="fecharPreview()" aria-label="Fechar pré-visualização">✕</button><b style="flex:1;font:600 18px var(--head);color:var(--ink);text-align:left">Pré-visualização</b></div>
   <div class="mid">
@@ -1255,7 +1343,7 @@ function preverExercicio(nome,detalhe=''){
   pRaf=requestAnimationFrame(loop);
  })(t0);
 }
-function fecharPreview(){cancelAnimationFrame(pRaf);$p.hidden=true}
+function fecharPreview(){cancelAnimationFrame(pRaf);$p.hidden=true;atualizarBloqueio()}
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -1272,12 +1360,13 @@ let introTimer=null;
 
 function fecharIntro(){
  clearTimeout(introTimer);
+ estado.introVista=true;guardar();
  const el=document.getElementById('intro-splash');
  const vid=document.getElementById('intro-video');
  if(vid){try{vid.pause()}catch(e){}}
  if(!el||el.hidden)return;
  el.classList.add('sair');
- setTimeout(()=>{el.hidden=true;el.classList.remove('sair')},380);
+ setTimeout(()=>{el.hidden=true;el.classList.remove('sair');atualizarBloqueio()},380);
 }
 
 function repetirIntro(){
@@ -1288,6 +1377,7 @@ function repetirIntro(){
  if(!el)return;
  el.hidden=false;
  el.classList.remove('sair');
+ atualizarBloqueio();
  if(fb)fb.style.display='flex';
  if(vid&&INTRO_VIDEO_SRC){
   vid.style.display='none';
@@ -1301,16 +1391,18 @@ function repetirIntro(){
    if(fb)fb.style.display='flex';
   });
  }
- introTimer=setTimeout(fecharIntro,3200);
+ /* sem fecho automático: entra quando tocar */
 }
 
 function iniciarIntro(){
+ if(estado.introVista)return;
  const el=document.getElementById('intro-splash');
  const vid=document.getElementById('intro-video');
  const fb=document.getElementById('intro-fallback');
  if(!el)return;
  el.hidden=false;
  el.classList.remove('sair');
+ atualizarBloqueio();
  if(vid&&INTRO_VIDEO_SRC){
   vid.style.display='none';
   vid.addEventListener('loadeddata',()=>{
@@ -1321,11 +1413,10 @@ function iniciarIntro(){
    vid.style.display='none';
    if(fb)fb.style.display='flex';
   },{once:true});
-  vid.addEventListener('ended',()=>fecharIntro(),{once:true});
-  vid.src=INTRO_VIDEO_SRC;
+   vid.src=INTRO_VIDEO_SRC;
   vid.play().catch(()=>{});
  }
- introTimer=setTimeout(fecharIntro,3200);
+ /* sem fecho automático na primeira visita */
 }
 
 render();
