@@ -1016,7 +1016,7 @@ function aplicarTema(){document.documentElement.dataset.theme=estado.tema;
  if(meta)meta.setAttribute('content',estado.tema==='claro'?'#f4efe4':'#0f232c')}
 function mudarTema(t){if(!TEMAS.some(x=>x[0]===t))return;estado.tema=t;guardar();aplicarTema();render()}
 function temasHTML(){const atual=TEMAS.find(t=>t[0]===estado.tema)||TEMAS[0];
- return `<div class="temas" aria-label="Aparência"><span>Aparência</span><div class="tema-lista">${TEMAS.map(([id,nome,grad])=>`<button class="tema-btn" style="background:${grad}" onclick="mudarTema('${id}')" aria-pressed="${id===estado.tema}" aria-label="Tema ${nome}" title="${nome}"></button>`).join('')}</div><span class="tema-nome">${esc(atual[1])}</span></div>`}
+ return `<div class="temas" aria-label="Cores"><span>Cores</span><div class="tema-lista">${TEMAS.map(([id,nome,grad])=>`<button class="tema-btn" style="background:${grad}" onclick="mudarTema('${id}')" aria-pressed="${id===estado.tema}" aria-label="Cor ${nome}" title="${nome}"></button>`).join('')}</div><span class="tema-nome">${esc(atual[1])}</span></div>`}
 mont();
 const guardar=()=>{try{localStorage.setItem('treino-casa',JSON.stringify(estado))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0'),chave=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
