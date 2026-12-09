@@ -595,7 +595,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{
 /* ===== Correções críticas: overlays opacos, mobile seguro, música legível ===== */
 [hidden]{display:none!important}
 html,body{width:100%;max-width:100%;overflow-x:clip}
-body{width:min(100%,560px)}
+body{width:min(100%,560px);margin-inline:auto}
 body.locked{overflow:hidden;height:100dvh}
 .top{display:grid;grid-template-columns:minmax(0,1fr) 38px;grid-template-areas:"logo logo" "plan edit";align-items:center}
 .top .logo{grid-area:logo;min-width:0;flex-wrap:wrap}
@@ -614,7 +614,7 @@ body.locked{overflow:hidden;height:100dvh}
  isolation:isolate;overflow-y:auto;overscroll-behavior:contain;
  width:100%;max-width:100vw;left:0;right:0
 }
-.ed>*{width:min(560px,100%)}
+.ed>*{width:min(560px,100%);align-self:center}
 .mtop{display:block}
 .mtrack{margin-bottom:8px}
 .mtrack b,.mtrack small{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
@@ -1296,12 +1296,12 @@ function feita(){clearInterval(tm);pausado=false;const [j,k]=S.p[S.i],t=S.t[1],f
 
 /* ===== Editor do meu plano ===== */
 const $e=document.getElementById('editor');let ed={};
-function abrirEditor(){if(!estado.meu)estado.meu={dias:NOMES.map(n=>({n:'Treino '+n,ex:[]}))};ed={dia:sel,cat:'Pernas',add:false};$e.hidden=false;atualizarBloqueio();edR()}
+function abrirEditor(){if(!estado.meu)estado.meu={dias:NOMES.map(n=>({n:'Treino '+n,ex:[]}))};ed={dia:sel,cat:'Pernas',add:false,planoAnterior:estado.plano};$e.hidden=false;atualizarBloqueio();edR()}
 function edR(){guardar();const D=estado.meu.dias[ed.dia],cats=[...new Set(LIB.map(l=>l[1]))];
  const diaNome=dias[ed.dia].toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
  $e.innerHTML=`<div class="bar"><button class="x" onclick="edFim()" aria-label="Concluir">✓</button><b style="flex:1;font:600 20px var(--head);color:var(--ink);text-align:left">O meu plano · ${NOMES[ed.dia]}</b></div>
  <nav class="week" style="margin:14px auto">${estado.meu.dias.map((d,i)=>`<button class="day ${d.ex.length?'t':''} ${i===ed.dia?'sel':''}" aria-pressed="${i===ed.dia}" aria-label="Editar ${NOMES[i]}" onclick="ed.dia=${i};ed.add=false;edR()"><small>${NOMES[i]}</small><i></i></button>`).join('')}</nav>
- <p class="ed-banner">A editar: <b>${esc(diaNome)}</b>${ed.dia===sel?' (dia selecionado no ecrã principal)':''}. As alterações abaixo são só deste dia.</p>
+ <p class="ed-banner">A editar: <b>${esc(diaNome)}</b>${ed.dia===sel?' (dia selecionado no ecrã principal)':''}. Estás a editar <b>O meu plano</b>; as alterações abaixo são só deste dia.</p>
  <input class="inp" value="${esc(D.n)}" oninput="estado.meu.dias[ed.dia].n=this.value" aria-label="Nome do treino">
  ${D.ex.length?D.ex.map((e,j)=>`<div class="row"><div class="ic">${ICO[e.n]||'🏃'}</div><div><b>${esc(e.n)}</b>
   <div class="sts"><span>Séries <button onclick="edAj(${j},'s',-1)">−</button><b>${e.s}</b><button onclick="edAj(${j},'s',1)">+</button></span>
@@ -1318,7 +1318,7 @@ function edAj(j,k,dl){const e=estado.meu.dias[ed.dia].ex[j];
  e[k]=Math.max(mn,Math.min(mx,e[k]+dl));edR()}
 function edAdd(n){estado.meu.dias[ed.dia].ex.push({n,s:3,v:TEMPO[n]?30:12,d:TEMPO[n]?30:45});edR()}
 function edDel(j){estado.meu.dias[ed.dia].ex.splice(j,1);edR()}
-function edFim(){$e.hidden=true;estado.plano='meu';sel=ed.dia;mont();guardar();atualizarBloqueio();render()}
+function edFim(){$e.hidden=true;const temExercicios=estado.meu.dias.some(d=>d.ex.length);estado.plano=temExercicios?'meu':(ed.planoAnterior||'meu');sel=ed.dia;mont();guardar();atualizarBloqueio();render()}
 
 /* ===== Pré-visualização ao vivo do bonequinho ===== */
 let pRaf=null;
