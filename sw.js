@@ -1,4 +1,4 @@
-const CACHE_NAME = 'brasa-pwa-v8';
+const CACHE_NAME = 'brasa-pwa-v9';
 const CORE_ASSETS = [
   './',
   './index.html',

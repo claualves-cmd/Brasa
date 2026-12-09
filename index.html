@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f232c">
+<meta name="theme-color" content="#ffffff">
 <title>Brasa · treino em casa</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%230b2430%22/%3E%3Cpath%20d%3D%22M268%20118C225%20175%20162%20212%20162%20292C162%20346%20204%20390%20258%20390C312%20390%20352%20346%20352%20290C352%20246%20324%20214%20302%20192C304%20222%20288%20242%20272%20246C284%20202%20282%20152%20268%20118Z%22%20fill%3D%22%2357cc99%22/%3E%3C/svg%3E">
@@ -11,28 +11,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- color-scheme:dark;
- --bg:#0b2430;
- --bg-soft:#123847;
- --card:rgba(232,252,248,.075);
- --card-strong:rgba(232,252,248,.13);
- --line:rgba(128,237,153,.24);
- --ink:#f2fffc;
- --mut:#9fd3dc;
- --terracotta:#2ec4b6;
- --terracotta-soft:#64dfdf;
- --cream:#80ed99;
+ color-scheme:light;
+ --bg:#ffffff;
+ --bg-soft:#f4fbf8;
+ --card:rgba(20,140,120,.07);
+ --card-strong:rgba(20,140,120,.14);
+ --line:rgba(20,140,120,.34);
+ --ink:#17251f;
+ --mut:#52665e;
+ --terracotta:#0f766e;
+ --terracotta-soft:#0b5f58;
+ --cream:#0b5f58;
  --olive:#1d6fa5;
- --olive-soft:#80ed99;
- --accent-fem:#ff8fab;
- --accent-dawn:#ffd166;
- --glow-a:72,202,228;
+ --olive-soft:#0f766e;
+ --accent-fem:#c2437a;
+ --accent-dawn:#8a5a00;
+ --glow-a:46,196,182;
  --glow-b:255,143,171;
  --glow-c:87,204,153;
- --panel:rgba(15,35,44,.78);
- --on-grad:#0b1d24;
- --g:linear-gradient(135deg,#2ec4b6 0%,#57cc99 52%,#80ed99 100%);
- --g-fem:linear-gradient(135deg,#48cae4 0%,#64dfdf 45%,#80ed99 82%,#ff9ebb 100%);
+ --panel:rgba(255,255,255,.94);
+ --on-grad:#ffffff;
+ --g:linear-gradient(135deg,#0b6e63 0%,#128a6e 55%,#2a9d6e 100%);
+ --g-fem:linear-gradient(135deg,#1d6fa5 0%,#0f766e 55%,#2a9d6e 100%);
  --head:'Fraunces',Georgia,serif;
  --body:'Figtree',system-ui,sans-serif;
  --r-xl:24px;
@@ -44,9 +44,9 @@
 html,body{margin:0;overflow-x:hidden}
 body{
  background:
-  radial-gradient(95% 48% at 15% 0%,rgba(var(--glow-a),.26) 0%,transparent 60%),
-  radial-gradient(90% 45% at 88% 8%,rgba(var(--glow-b),.15) 0%,transparent 58%),
-  radial-gradient(120% 60% at 50% 25%,rgba(var(--glow-c),.14) 0%,var(--bg) 78%);
+  radial-gradient(95% 48% at 15% 0%,rgba(var(--glow-a),.13) 0%,transparent 60%),
+  radial-gradient(90% 45% at 88% 8%,rgba(var(--glow-b),.08) 0%,transparent 58%),
+  radial-gradient(120% 60% at 50% 25%,rgba(var(--glow-c),.09) 0%,var(--bg) 78%);
  color:var(--ink);
  font:400 16px/1.45 var(--body);
  min-height:100vh;
@@ -62,9 +62,9 @@ body::before{
  z-index:-1;
  pointer-events:none;
  background:
-  radial-gradient(circle at 22% 24%,rgba(46,196,182,.18),transparent 42%),
-  radial-gradient(circle at 78% 20%,rgba(128,237,153,.15),transparent 40%),
-  radial-gradient(circle at 60% 78%,rgba(255,143,171,.11),transparent 45%);
+  radial-gradient(circle at 22% 24%,rgba(var(--glow-a),.10),transparent 42%),
+  radial-gradient(circle at 78% 20%,rgba(var(--glow-c),.09),transparent 40%),
+  radial-gradient(circle at 60% 78%,rgba(var(--glow-b),.07),transparent 45%);
  animation:auroraDrift 11s ease-in-out infinite alternate
 }
 @keyframes auroraDrift{
@@ -231,7 +231,7 @@ select option{background:var(--bg-soft);color:var(--ink)}
 .day:active{transform:scale(.97)}
 .day small{font-size:12px;color:var(--mut)}
 .day b{font:600 17px/1.1 var(--head)}
-.day i{width:7px;height:7px;border-radius:50%;background:rgba(244,236,225,.18)}
+.day i{width:7px;height:7px;border-radius:50%;background:rgba(20,40,50,.16)}
 .day.t i{background:var(--terracotta-soft)}
 .day.f i{background:var(--olive-soft);box-shadow:0 0 8px rgba(143,166,114,.45)}
 .day.sel{background:var(--g);border-color:transparent;color:var(--on-grad)}
@@ -290,7 +290,7 @@ select option{background:var(--bg-soft);color:var(--ink)}
  display:grid;
  place-items:center;
  font-size:21px;
- background:rgba(244,236,225,.065);
+ background:var(--card);
  border:1px solid var(--line);
  flex-shrink:0
 }
@@ -368,7 +368,7 @@ select option{background:var(--bg-soft);color:var(--ink)}
  min-height:0;
  padding:6px 10px;
  border-radius:var(--r-xl);
- background:rgba(232,252,248,.045);
+ background:var(--card);
  border:1px solid rgba(128,237,153,.16);
  backdrop-filter:blur(8px)
 }
@@ -396,7 +396,7 @@ select option{background:var(--bg-soft);color:var(--ink)}
  gap:2px;
  padding:4px 16px;
  border-radius:var(--r-lg);
- background:rgba(11,36,48,.58);
+ background:rgba(255,255,255,.82);
  border:1px solid rgba(128,237,153,.24)
 }
 .crono-lbl{
@@ -407,7 +407,7 @@ select option{background:var(--bg-soft);color:var(--ink)}
 }
 .sessao[hidden]{display:none}
 .bar{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:14px}
-.bar i{flex:1;height:5px;border-radius:3px;background:rgba(244,236,225,.14);overflow:hidden}
+.bar i{flex:1;height:5px;border-radius:3px;background:rgba(20,40,50,.12);overflow:hidden}
 .bar i s{display:block;height:100%;background:var(--g);transition:width .25s ease}
 .x{
  font:inherit;
@@ -494,7 +494,7 @@ select option{background:var(--bg-soft);color:var(--ink)}
  cursor:pointer;
  text-align:left
 }
-.pick .ic{background:rgba(244,236,225,.07)}
+.pick .ic{background:var(--card)}
 .pick small{margin-left:auto;color:var(--mut)}
 
 button:focus-visible,select:focus-visible,input:focus-visible{
@@ -538,7 +538,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  border:1px solid var(--line);
  background:var(--bg-soft);
  position:relative;
- box-shadow:0 16px 40px rgba(0,0,0,.35)
+ box-shadow:0 16px 40px rgba(20,60,50,.16)
 }
 .intro-media video{
  width:100%;
@@ -554,7 +554,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{
  align-items:center;
  justify-content:center;
  gap:8px;
- background:radial-gradient(circle at 50% 40%,rgba(201,100,66,.28),rgba(35,31,29,.92) 72%)
+ background:radial-gradient(circle at 50% 40%,rgba(var(--glow-a),.18),#ffffff 72%)
 }
 .intro-ember{
  width:74px;
@@ -613,8 +613,8 @@ body.locked{overflow:hidden;height:100dvh}
 .sessao,.intro-splash{
  background-color:var(--bg);
  background-image:
-  radial-gradient(100% 45% at 20% 0%,rgba(var(--glow-a),.28) 0%,rgba(var(--glow-a),0) 62%),
-  radial-gradient(95% 45% at 85% 12%,rgba(var(--glow-b),.16) 0%,rgba(var(--glow-b),0) 60%),
+  radial-gradient(100% 45% at 20% 0%,rgba(var(--glow-a),.14) 0%,rgba(var(--glow-a),0) 62%),
+  radial-gradient(95% 45% at 85% 12%,rgba(var(--glow-b),.09) 0%,rgba(var(--glow-b),0) 60%),
   linear-gradient(var(--bg),var(--bg));
  isolation:isolate;overflow-y:auto;overscroll-behavior:contain;
  width:100%;max-width:100vw;left:0;right:0
@@ -636,13 +636,13 @@ body.locked{overflow:hidden;height:100dvh}
 .ed .row{flex-wrap:wrap}.ed .row .sts{row-gap:8px}.ed .row .remover{margin-top:4px}
 .ed-banner{background:rgba(128,237,153,.14);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:0 auto 10px;font-size:14px}
 
-/* ===== Aparência: temas de cor (guardados por dispositivo) ===== */
-html[data-theme="neon"]{--bg:#0d0221;--bg-soft:#1b0f3a;--card:rgba(190,160,255,.08);--card-strong:rgba(190,160,255,.16);--line:rgba(0,229,255,.30);--ink:#f4f0ff;--mut:#b8a9e8;--terracotta:#00e5ff;--terracotta-soft:#7df3ff;--cream:#ff5ce1;--olive:#7c4dff;--olive-soft:#00e5ff;--accent-fem:#ff5ce1;--accent-dawn:#ffe74c;--glow-a:0,229,255;--glow-b:255,92,225;--glow-c:124,77,255;--panel:rgba(20,6,48,.82);--g:linear-gradient(135deg,#00e5ff 0%,#7c4dff 55%,#ff5ce1 100%);--g-fem:linear-gradient(135deg,#00e5ff,#ff5ce1)}
-html[data-theme="inferno"]{--bg:#1d0a06;--bg-soft:#33130a;--card:rgba(255,190,140,.08);--card-strong:rgba(255,190,140,.16);--line:rgba(255,140,66,.32);--ink:#fff3e8;--mut:#e8b48f;--terracotta:#ff6b35;--terracotta-soft:#ffa26b;--cream:#ffd166;--olive:#c1272d;--olive-soft:#ff9e5e;--accent-fem:#ff8fab;--accent-dawn:#ffd166;--glow-a:255,107,53;--glow-b:193,39,45;--glow-c:255,209,102;--panel:rgba(38,13,7,.85);--g:linear-gradient(135deg,#ff6b35 0%,#f7931e 55%,#ffd166 100%);--g-fem:linear-gradient(135deg,#c1272d,#ff6b35,#ffd166)}
-html[data-theme="oceano"]{--bg:#04263b;--bg-soft:#083a5c;--card:rgba(170,225,255,.08);--card-strong:rgba(170,225,255,.16);--line:rgba(72,202,228,.34);--ink:#eef9ff;--mut:#9fd0e8;--terracotta:#48cae4;--terracotta-soft:#90e0ef;--cream:#caf0f8;--olive:#0077b6;--olive-soft:#48cae4;--accent-fem:#ffafcc;--accent-dawn:#ffd166;--glow-a:72,202,228;--glow-b:0,119,182;--glow-c:144,224,239;--panel:rgba(4,38,59,.85);--g:linear-gradient(135deg,#0077b6 0%,#48cae4 60%,#90e0ef 100%);--g-fem:linear-gradient(135deg,#48cae4,#caf0f8)}
-html[data-theme="afro"]{--bg:#211207;--bg-soft:#38200d;--card:rgba(255,205,150,.08);--card-strong:rgba(255,205,150,.16);--line:rgba(244,162,97,.34);--ink:#fff6ea;--mut:#e3b98d;--terracotta:#e76f51;--terracotta-soft:#f4a261;--cream:#e9c46a;--olive:#2a9d8f;--olive-soft:#e9c46a;--accent-fem:#ef476f;--accent-dawn:#ffd166;--glow-a:231,111,81;--glow-b:42,157,143;--glow-c:233,196,106;--panel:rgba(36,19,8,.86);--g:linear-gradient(135deg,#e76f51 0%,#f4a261 55%,#e9c46a 100%);--g-fem:linear-gradient(135deg,#2a9d8f,#e9c46a,#e76f51)}
-html[data-theme="sol"]{--bg:#2b1035;--bg-soft:#421a52;--card:rgba(255,190,210,.08);--card-strong:rgba(255,190,210,.16);--line:rgba(255,143,171,.34);--ink:#fff2f6;--mut:#e3a9c4;--terracotta:#ff7b54;--terracotta-soft:#ffb26b;--cream:#ffd56b;--olive:#845ec2;--olive-soft:#ff9ebb;--accent-fem:#ff8fab;--accent-dawn:#ffd56b;--glow-a:255,123,84;--glow-b:132,94,194;--glow-c:255,213,107;--panel:rgba(43,16,53,.86);--g:linear-gradient(135deg,#845ec2 0%,#ff7b54 60%,#ffd56b 100%);--g-fem:linear-gradient(135deg,#ff8fab,#ffd56b)}
-html[data-theme="claro"]{color-scheme:light;--bg:#f4efe4;--bg-soft:#fffdf6;--card:rgba(38,70,60,.07);--card-strong:rgba(38,70,60,.13);--line:rgba(42,120,95,.32);--ink:#1d2b26;--mut:#4f665c;--terracotta:#1d8a6e;--terracotta-soft:#146c56;--cream:#146c56;--olive:#1d6fa5;--olive-soft:#1d8a6e;--accent-fem:#c2437a;--accent-dawn:#9a6a00;--glow-a:72,180,150;--glow-b:255,170,120;--glow-c:140,200,160;--panel:rgba(255,253,246,.9);--on-grad:#ffffff;--g:linear-gradient(135deg,#146c56 0%,#1d8a6e 55%,#3aa17e 100%);--g-fem:linear-gradient(135deg,#1d6fa5,#1d8a6e)}
+/* ===== Cores: fundo sempre branco, cor à volta ===== */
+html[data-theme="neon"]{--bg:#ffffff;--bg-soft:#f6f2ff;--card:rgba(124,77,255,.07);--card-strong:rgba(124,77,255,.15);--line:rgba(124,77,255,.38);--ink:#24143d;--mut:#65548a;--terracotta:#6d28d9;--terracotta-soft:#5b21b6;--cream:#5b21b6;--olive:#0891b2;--olive-soft:#6d28d9;--accent-fem:#c2188f;--accent-dawn:#8a5a00;--glow-a:0,190,220;--glow-b:255,92,225;--glow-c:124,77,255;--panel:rgba(255,255,255,.94);--on-grad:#ffffff;--g:linear-gradient(135deg,#0891b2 0%,#6d28d9 55%,#c2188f 100%);--g-fem:linear-gradient(135deg,#0891b2,#c2188f)}
+html[data-theme="inferno"]{--bg:#ffffff;--bg-soft:#fff6ef;--card:rgba(255,107,53,.08);--card-strong:rgba(255,107,53,.16);--line:rgba(217,84,32,.40);--ink:#33160c;--mut:#7a5542;--terracotta:#c2410c;--terracotta-soft:#9a3412;--cream:#9a3412;--olive:#b91c1c;--olive-soft:#c2410c;--accent-fem:#c2437a;--accent-dawn:#8a5a00;--glow-a:255,107,53;--glow-b:193,39,45;--glow-c:255,209,102;--panel:rgba(255,255,255,.94);--on-grad:#ffffff;--g:linear-gradient(135deg,#b91c1c 0%,#c2410c 55%,#d97706 100%);--g-fem:linear-gradient(135deg,#b91c1c,#c2410c,#d97706)}
+html[data-theme="oceano"]{--bg:#ffffff;--bg-soft:#eff8fd;--card:rgba(0,119,182,.07);--card-strong:rgba(0,119,182,.15);--line:rgba(0,119,182,.38);--ink:#0c2d40;--mut:#4d6b7d;--terracotta:#0077b6;--terracotta-soft:#005f8f;--cream:#005f8f;--olive:#0077b6;--olive-soft:#0077b6;--accent-fem:#c2437a;--accent-dawn:#8a5a00;--glow-a:72,202,228;--glow-b:0,119,182;--glow-c:144,224,239;--panel:rgba(255,255,255,.94);--on-grad:#ffffff;--g:linear-gradient(135deg,#005f8f 0%,#0077b6 55%,#0891b2 100%);--g-fem:linear-gradient(135deg,#0077b6,#0891b2)}
+html[data-theme="afro"]{--bg:#ffffff;--bg-soft:#fff8ec;--card:rgba(231,111,81,.08);--card-strong:rgba(231,111,81,.16);--line:rgba(198,90,55,.40);--ink:#33200f;--mut:#75604c;--terracotta:#c2410c;--terracotta-soft:#9a3412;--cream:#9a3412;--olive:#0f766e;--olive-soft:#b45309;--accent-fem:#c2185b;--accent-dawn:#8a5a00;--glow-a:231,111,81;--glow-b:42,157,143;--glow-c:233,196,106;--panel:rgba(255,255,255,.94);--on-grad:#ffffff;--g:linear-gradient(135deg,#0f766e 0%,#c2410c 55%,#b45309 100%);--g-fem:linear-gradient(135deg,#0f766e,#b45309,#c2410c)}
+html[data-theme="sol"]{--bg:#ffffff;--bg-soft:#fff5f8;--card:rgba(255,123,84,.08);--card-strong:rgba(132,94,194,.15);--line:rgba(190,90,140,.40);--ink:#33172b;--mut:#75566d;--terracotta:#c2410c;--terracotta-soft:#9d3f6e;--cream:#7c3aed;--olive:#6d28d9;--olive-soft:#c2410c;--accent-fem:#c2188f;--accent-dawn:#8a5a00;--glow-a:255,123,84;--glow-b:132,94,194;--glow-c:255,213,107;--panel:rgba(255,255,255,.94);--on-grad:#ffffff;--g:linear-gradient(135deg,#6d28d9 0%,#c2410c 60%,#b45309 100%);--g-fem:linear-gradient(135deg,#c2188f,#b45309)}
+html[data-theme="claro"]{--bg:#ffffff;--bg-soft:#f7fbf7;--card:rgba(38,120,90,.07);--card-strong:rgba(38,120,90,.14);--line:rgba(42,120,95,.38);--ink:#1d2b26;--mut:#4f665c;--terracotta:#146c56;--terracotta-soft:#0f5946;--cream:#0f5946;--olive:#1d6fa5;--olive-soft:#146c56;--accent-fem:#c2437a;--accent-dawn:#8a5a00;--glow-a:72,180,150;--glow-b:255,170,120;--glow-c:140,200,160;--panel:rgba(255,255,255,.94);--on-grad:#ffffff;--g:linear-gradient(135deg,#0f5946 0%,#146c56 55%,#1d8a6e 100%);--g-fem:linear-gradient(135deg,#1d6fa5,#146c56)}
 .temas{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-width:0}
 .temas>span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);flex-shrink:0}
 .tema-lista{display:flex;gap:7px;overflow-x:auto;padding:3px 2px;min-width:0;scrollbar-width:none}
@@ -704,7 +704,7 @@ html[data-theme="claro"]{color-scheme:light;--bg:#f4efe4;--bg-soft:#fffdf6;--car
  <div class="intro-stage">
   <div class="intro-media" id="intro-media">
    <video id="intro-video" playsinline muted autoplay preload="auto"></video>
-   <div class="intro-fallback" id="intro-fallback" style="background:radial-gradient(circle at 30% 25%,rgba(56,163,165,.28),rgba(87,204,153,.16) 48%,rgba(19,38,47,.94) 85%)">
+   <div class="intro-fallback" id="intro-fallback" style="background:radial-gradient(circle at 30% 25%,rgba(var(--glow-a),.20),rgba(var(--glow-c),.12) 48%,#ffffff 85%)">
     <svg viewBox="0 0 280 150" style="width:100%;height:100%;display:block" aria-hidden="true">
      <defs>
       <linearGradient id="va1" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -732,7 +732,7 @@ html[data-theme="claro"]{color-scheme:light;--bg:#f4efe4;--bg-soft:#fffdf6;--car
       <animate attributeName="d" values="M0,118 Q75,96 150,116 T280,110 L280,150 L0,150 Z;M0,112 Q75,130 150,110 T280,120 L280,150 L0,150 Z;M0,118 Q75,96 150,116 T280,110 L280,150 L0,150 Z" dur="2.2s" repeatCount="indefinite"/>
      </path>
      <g transform="translate(140,74)">
-      <circle r="24" fill="rgba(19,38,47,.72)" stroke="#80ed99" stroke-width="2"/>
+      <circle r="24" fill="rgba(255,255,255,.88)" stroke="#80ed99" stroke-width="2"/>
       <text x="0" y="7" text-anchor="middle" font-size="24">🔥</text>
      </g>
     </svg>
@@ -957,19 +957,19 @@ function figura(p,t,nome='',fase=0){
  oy=122-Math.max(...ys)-a[5],
  P=q=>`${(q[0]+ox).toFixed(1)},${(q[1]+oy).toFixed(1)}`,
  hx=C[0]+ox,hy=C[1]+oy,
- jDot=(q,r=3.2)=>`<circle cx="${(q[0]+ox).toFixed(1)}" cy="${(q[1]+oy).toFixed(1)}" r="${r}" fill="#e8f8f5" opacity=".88"/>`;
+ jDot=(q,r=3.2)=>`<circle cx="${(q[0]+ox).toFixed(1)}" cy="${(q[1]+oy).toFixed(1)}" r="${r}" fill="#173f3a" opacity=".88"/>`;
 
  let prop='';
  if(nome==='Saltar à corda'){
   const arcY=122+Math.sin(fase*Math.PI*2)*16;
-  prop=`<path d="M${(W1[0]+ox).toFixed(1)},${(W1[1]+oy).toFixed(1)} Q80,${arcY.toFixed(1)} ${(W2[0]+ox).toFixed(1)},${(W2[1]+oy).toFixed(1)}" fill="none" stroke="#f4ece1" stroke-width="2.2" stroke-dasharray="3 3" opacity=".8"/>`;
+  prop=`<path d="M${(W1[0]+ox).toFixed(1)},${(W1[1]+oy).toFixed(1)} Q80,${arcY.toFixed(1)} ${(W2[0]+ox).toFixed(1)},${(W2[1]+oy).toFixed(1)}" fill="none" stroke="#607d8b" stroke-width="2.2" stroke-dasharray="3 3" opacity=".8"/>`;
  }else if(nome==='Remada com mochila'){
   const bx=(W1[0]+ox).toFixed(1),by=Math.min(116,(W1[1]+oy+6)).toFixed(1);
   prop=`<rect x="${(parseFloat(bx)-8).toFixed(1)}" y="${by}" width="16" height="12" rx="4" fill="rgba(222,132,98,.32)" stroke="#57cc99" stroke-width="2"/>`;
  }else if(nome==='Remada com elástico'){
-  prop=`<line x1="146" y1="92" x2="${(W1[0]+ox).toFixed(1)}" y2="${(W1[1]+oy).toFixed(1)}" stroke="#f4ece1" stroke-width="2.5" stroke-dasharray="4 3" opacity=".75"/>`;
+  prop=`<line x1="146" y1="92" x2="${(W1[0]+ox).toFixed(1)}" y2="${(W1[1]+oy).toFixed(1)}" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="4 3" opacity=".75"/>`;
  }else if(nome==='Tríceps em cadeira'){
-  prop=`<path d="M58,124 L58,92 L78,92 M58,92 L58,76" fill="none" stroke="rgba(244,236,225,.35)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  prop=`<path d="M58,124 L58,92 L78,92 M58,92 L58,76" fill="none" stroke="rgba(38,70,83,.45)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
  }
 
  return `
@@ -1013,7 +1013,7 @@ const TEMAS=[['brasa','Brasa','linear-gradient(135deg,#2ec4b6,#57cc99,#80ed99)']
 if(!TEMAS.some(t=>t[0]===estado.tema))estado.tema='brasa';
 function aplicarTema(){document.documentElement.dataset.theme=estado.tema;
  const meta=document.querySelector('meta[name="theme-color"]');
- if(meta)meta.setAttribute('content',estado.tema==='claro'?'#f4efe4':'#0f232c')}
+ if(meta)meta.setAttribute('content','#ffffff')}
 function mudarTema(t){if(!TEMAS.some(x=>x[0]===t))return;estado.tema=t;guardar();aplicarTema();render()}
 function temasHTML(){const atual=TEMAS.find(t=>t[0]===estado.tema)||TEMAS[0];
  return `<div class="temas" aria-label="Cores"><span>Cores</span><div class="tema-lista">${TEMAS.map(([id,nome,grad])=>`<button class="tema-btn" style="background:${grad}" onclick="mudarTema('${id}')" aria-pressed="${id===estado.tema}" aria-label="Cor ${nome}" title="${nome}"></button>`).join('')}</div><span class="tema-nome">${esc(atual[1])}</span></div>`}
@@ -1202,12 +1202,12 @@ function zonas(){const pl={},fe={};for(let i=0;i<7;i++){const t=treino(i);if(!t)
  t[1].forEach((e,j)=>(ZONA[e.n]||[]).forEach(z=>{pl[z]=(pl[z]||0)+e.s;fe[z]=(fe[z]||0)+Math.min(c[j],e.s)}))}
  const r={};for(const z in pl)r[z]=fe[z]/pl[z];return r}
 function corpoSVG(h){const z=(n,tag)=>{const v=h[n]||0,planeada=n in h;
- const fill=v>0?calor(v):planeada?'rgba(244,236,225,.12)':'rgba(244,236,225,.05)';
+ const fill=v>0?calor(v):planeada?'rgba(20,40,50,.10)':'rgba(20,40,50,.05)';
  const sh=v>0?` style="filter:drop-shadow(0 0 ${Math.round(v*10)}px ${calor(v)})"`:'';
  return tag.replace('/>',` class="z" fill="${fill}"${sh}/>`)};
  return `<svg viewBox="0 0 200 380" role="img" aria-label="Mapa de calor dos músculos treinados esta semana">
- <path d="M81 40C78 8 122 8 119 40C124 62 118 82 110 88L113 58C102 48 92 48 87 58L90 88C82 82 76 62 81 40Z" fill="rgba(244,236,225,.22)"/>
- <circle cx="100" cy="42" r="18" fill="rgba(244,236,225,.10)"/>
+ <path d="M81 40C78 8 122 8 119 40C124 62 118 82 110 88L113 58C102 48 92 48 87 58L90 88C82 82 76 62 81 40Z" fill="rgba(20,40,50,.14)"/>
+ <circle cx="100" cy="42" r="18" fill="rgba(20,40,50,.08)"/>
  ${z('Ombros','<ellipse cx="72" cy="98" rx="17" ry="12"/>')}${z('Ombros','<ellipse cx="128" cy="98" rx="17" ry="12"/>')}
  ${z('Peito','<rect x="80" y="90" width="40" height="34" rx="16"/>')}
  ${z('Costas','<path d="M84 94L116 94L112 124L88 124Z" opacity=".45"/>')}
@@ -1422,7 +1422,7 @@ function preverExercicio(nome,detalhe=''){
  $p.innerHTML=`<div class="bar"><button class="x" onclick="fecharPreview()" aria-label="Fechar pré-visualização">✕</button><b style="flex:1;font:600 18px var(--head);color:var(--ink);text-align:left">Como se faz</b></div>
   <div class="mid">
    <svg class="fig" viewBox="0 -34 160 164"><defs><linearGradient id="fgp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#80ed99"/><stop offset="1" stop-color="#38a3a5"/></linearGradient></defs>
-   <line x1="6" y1="124" x2="154" y2="124" stroke="rgba(244,236,225,.22)" stroke-width="2"/><g id="fgp-g"></g></svg>
+   <line x1="6" y1="124" x2="154" y2="124" stroke="rgba(38,70,83,.28)" stroke-width="2"/><g id="fgp-g"></g></svg>
    <h1>${esc(nome)}</h1>
    <p>${esc(detalhe||(TEMPO[nome]?'Exercício por tempo':'Exercício por repetições'))}</p>
    <span class="chip">Trabalha: ${esc(zonasTxt)}</span><p>Segue o bonequinho devagar. Se doer, para e reduz a amplitude.</p>
