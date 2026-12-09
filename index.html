@@ -26,6 +26,11 @@
  --olive-soft:#80ed99;
  --accent-fem:#ff8fab;
  --accent-dawn:#ffd166;
+ --glow-a:72,202,228;
+ --glow-b:255,143,171;
+ --glow-c:87,204,153;
+ --panel:rgba(15,35,44,.78);
+ --on-grad:#0b1d24;
  --g:linear-gradient(135deg,#2ec4b6 0%,#57cc99 52%,#80ed99 100%);
  --g-fem:linear-gradient(135deg,#48cae4 0%,#64dfdf 45%,#80ed99 82%,#ff9ebb 100%);
  --head:'Fraunces',Georgia,serif;
@@ -39,9 +44,9 @@
 html,body{margin:0;overflow-x:hidden}
 body{
  background:
-  radial-gradient(95% 48% at 15% 0%,rgba(72,202,228,.26) 0%,transparent 60%),
-  radial-gradient(90% 45% at 88% 8%,rgba(255,143,171,.15) 0%,transparent 58%),
-  radial-gradient(120% 60% at 50% 25%,rgba(87,204,153,.14) 0%,var(--bg) 78%);
+  radial-gradient(95% 48% at 15% 0%,rgba(var(--glow-a),.26) 0%,transparent 60%),
+  radial-gradient(90% 45% at 88% 8%,rgba(var(--glow-b),.15) 0%,transparent 58%),
+  radial-gradient(120% 60% at 50% 25%,rgba(var(--glow-c),.14) 0%,var(--bg) 78%);
  color:var(--ink);
  font:400 16px/1.45 var(--body);
  min-height:100vh;
@@ -98,7 +103,7 @@ select{
  max-width:60%;
  min-height:38px
 }
-select option{background:#0f232c;color:var(--ink)}
+select option{background:var(--bg-soft);color:var(--ink)}
 
 /* Mapa corporal */
 .corpo{display:flex;flex-direction:column;align-items:center;margin:8px 0 10px}
@@ -115,7 +120,7 @@ select option{background:#0f232c;color:var(--ink)}
 }
 .chip b{color:var(--ink);font-weight:700}
 .chip.btn{cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.chip.btn.on{background:var(--g);color:#0b1d24;border-color:transparent;font-weight:700}
+.chip.btn.on{background:var(--g);color:var(--on-grad);border-color:transparent;font-weight:700}
 
 .sub{text-align:center;color:var(--mut);font-size:14px;margin:0 0 12px}
 
@@ -132,7 +137,7 @@ select option{background:#0f232c;color:var(--ink)}
 .mbar.compact{
  padding:8px 10px;
  margin-top:8px;
- background:rgba(15,35,44,.75);
+ background:var(--panel);
  border-color:var(--line)
 }
 .mtop{display:flex;align-items:center;gap:8px}
@@ -173,7 +178,7 @@ select option{background:#0f232c;color:var(--ink)}
 .mbtn.play{
  background:var(--g);
  border-color:transparent;
- color:#0b1d24;
+ color:var(--on-grad);
  font-weight:700;
  padding:0 14px
 }
@@ -229,9 +234,9 @@ select option{background:#0f232c;color:var(--ink)}
 .day i{width:7px;height:7px;border-radius:50%;background:rgba(244,236,225,.18)}
 .day.t i{background:var(--terracotta-soft)}
 .day.f i{background:var(--olive-soft);box-shadow:0 0 8px rgba(143,166,114,.45)}
-.day.sel{background:var(--g);border-color:transparent;color:#0b1d24}
+.day.sel{background:var(--g);border-color:transparent;color:var(--on-grad)}
 .day.sel small{color:rgba(11,29,36,.82);font-weight:600}
-.day.sel i{background:#0b1d24;box-shadow:none}
+.day.sel i{background:var(--on-grad);box-shadow:none}
 
 /* Cartão principal */
 .card{
@@ -247,7 +252,7 @@ select option{background:#0f232c;color:var(--ink)}
 .go{
  width:100%;
  font:700 17px/1.2 var(--body);
- color:#0b1d24;
+ color:var(--on-grad);
  background:var(--g);
  border:0;
  border-radius:14px;
@@ -608,8 +613,8 @@ body.locked{overflow:hidden;height:100dvh}
 .sessao,.intro-splash{
  background-color:var(--bg);
  background-image:
-  radial-gradient(100% 45% at 20% 0%,rgba(72,202,228,.28) 0%,rgba(72,202,228,0) 62%),
-  radial-gradient(95% 45% at 85% 12%,rgba(255,143,171,.16) 0%,rgba(255,143,171,0) 60%),
+  radial-gradient(100% 45% at 20% 0%,rgba(var(--glow-a),.28) 0%,rgba(var(--glow-a),0) 62%),
+  radial-gradient(95% 45% at 85% 12%,rgba(var(--glow-b),.16) 0%,rgba(var(--glow-b),0) 60%),
   linear-gradient(var(--bg),var(--bg));
  isolation:isolate;overflow-y:auto;overscroll-behavior:contain;
  width:100%;max-width:100vw;left:0;right:0
@@ -626,6 +631,44 @@ body.locked{overflow:hidden;height:100dvh}
 .btn-row .go,.btn-row .sec{flex:1 1 140px;width:auto}
 .sessao .mbar{width:100%;flex-shrink:0}
 .ed-banner{background:rgba(128,237,153,.14);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:0 auto 10px;font-size:14px}
+
+/* ===== Aparência: temas de cor (guardados por dispositivo) ===== */
+html[data-theme="neon"]{--bg:#0d0221;--bg-soft:#1b0f3a;--card:rgba(190,160,255,.08);--card-strong:rgba(190,160,255,.16);--line:rgba(0,229,255,.30);--ink:#f4f0ff;--mut:#b8a9e8;--terracotta:#00e5ff;--terracotta-soft:#7df3ff;--cream:#ff5ce1;--olive:#7c4dff;--olive-soft:#00e5ff;--accent-fem:#ff5ce1;--accent-dawn:#ffe74c;--glow-a:0,229,255;--glow-b:255,92,225;--glow-c:124,77,255;--panel:rgba(20,6,48,.82);--g:linear-gradient(135deg,#00e5ff 0%,#7c4dff 55%,#ff5ce1 100%);--g-fem:linear-gradient(135deg,#00e5ff,#ff5ce1)}
+html[data-theme="inferno"]{--bg:#1d0a06;--bg-soft:#33130a;--card:rgba(255,190,140,.08);--card-strong:rgba(255,190,140,.16);--line:rgba(255,140,66,.32);--ink:#fff3e8;--mut:#e8b48f;--terracotta:#ff6b35;--terracotta-soft:#ffa26b;--cream:#ffd166;--olive:#c1272d;--olive-soft:#ff9e5e;--accent-fem:#ff8fab;--accent-dawn:#ffd166;--glow-a:255,107,53;--glow-b:193,39,45;--glow-c:255,209,102;--panel:rgba(38,13,7,.85);--g:linear-gradient(135deg,#ff6b35 0%,#f7931e 55%,#ffd166 100%);--g-fem:linear-gradient(135deg,#c1272d,#ff6b35,#ffd166)}
+html[data-theme="oceano"]{--bg:#04263b;--bg-soft:#083a5c;--card:rgba(170,225,255,.08);--card-strong:rgba(170,225,255,.16);--line:rgba(72,202,228,.34);--ink:#eef9ff;--mut:#9fd0e8;--terracotta:#48cae4;--terracotta-soft:#90e0ef;--cream:#caf0f8;--olive:#0077b6;--olive-soft:#48cae4;--accent-fem:#ffafcc;--accent-dawn:#ffd166;--glow-a:72,202,228;--glow-b:0,119,182;--glow-c:144,224,239;--panel:rgba(4,38,59,.85);--g:linear-gradient(135deg,#0077b6 0%,#48cae4 60%,#90e0ef 100%);--g-fem:linear-gradient(135deg,#48cae4,#caf0f8)}
+html[data-theme="afro"]{--bg:#211207;--bg-soft:#38200d;--card:rgba(255,205,150,.08);--card-strong:rgba(255,205,150,.16);--line:rgba(244,162,97,.34);--ink:#fff6ea;--mut:#e3b98d;--terracotta:#e76f51;--terracotta-soft:#f4a261;--cream:#e9c46a;--olive:#2a9d8f;--olive-soft:#e9c46a;--accent-fem:#ef476f;--accent-dawn:#ffd166;--glow-a:231,111,81;--glow-b:42,157,143;--glow-c:233,196,106;--panel:rgba(36,19,8,.86);--g:linear-gradient(135deg,#e76f51 0%,#f4a261 55%,#e9c46a 100%);--g-fem:linear-gradient(135deg,#2a9d8f,#e9c46a,#e76f51)}
+html[data-theme="sol"]{--bg:#2b1035;--bg-soft:#421a52;--card:rgba(255,190,210,.08);--card-strong:rgba(255,190,210,.16);--line:rgba(255,143,171,.34);--ink:#fff2f6;--mut:#e3a9c4;--terracotta:#ff7b54;--terracotta-soft:#ffb26b;--cream:#ffd56b;--olive:#845ec2;--olive-soft:#ff9ebb;--accent-fem:#ff8fab;--accent-dawn:#ffd56b;--glow-a:255,123,84;--glow-b:132,94,194;--glow-c:255,213,107;--panel:rgba(43,16,53,.86);--g:linear-gradient(135deg,#845ec2 0%,#ff7b54 60%,#ffd56b 100%);--g-fem:linear-gradient(135deg,#ff8fab,#ffd56b)}
+html[data-theme="claro"]{color-scheme:light;--bg:#f4efe4;--bg-soft:#fffdf6;--card:rgba(38,70,60,.07);--card-strong:rgba(38,70,60,.13);--line:rgba(42,120,95,.32);--ink:#1d2b26;--mut:#4f665c;--terracotta:#1d8a6e;--terracotta-soft:#146c56;--cream:#146c56;--olive:#1d6fa5;--olive-soft:#1d8a6e;--accent-fem:#c2437a;--accent-dawn:#9a6a00;--glow-a:72,180,150;--glow-b:255,170,120;--glow-c:140,200,160;--panel:rgba(255,253,246,.9);--on-grad:#ffffff;--g:linear-gradient(135deg,#146c56 0%,#1d8a6e 55%,#3aa17e 100%);--g-fem:linear-gradient(135deg,#1d6fa5,#1d8a6e)}
+.temas{display:flex;align-items:center;gap:8px;margin:0 0 10px;min-width:0}
+.temas>span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);flex-shrink:0}
+.tema-lista{display:flex;gap:7px;overflow-x:auto;padding:3px 2px;min-width:0;scrollbar-width:none}
+.tema-lista::-webkit-scrollbar{display:none}
+.tema-btn{width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.tema-btn[aria-pressed="true"]{border-color:var(--ink);transform:scale(1.08)}
+.tema-nome{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.mgrupo{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);padding:8px 9px 2px}
+.mvazio{padding:10px 9px;color:var(--mut);font-size:13px}
+
+/* ===== Editor óbvio: passos numerados + terminar sempre visível ===== */
+.ed{display:flex;flex-direction:column;overflow:hidden}
+.ed-conteudo{flex:1;overflow-y:auto;overscroll-behavior:contain;width:min(560px,100%);align-self:center;padding-bottom:14px;text-align:left}
+.ed-foot{width:min(560px,100%);align-self:center;padding-top:10px;border-top:1px solid var(--line);background:var(--bg)}
+.ed-foot .go{margin:0}
+.ed-foot .sec{width:100%;margin-top:8px}
+.ed-titulo{flex:1;font:700 22px var(--head);color:var(--ink);text-align:left}
+.ed-passo{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font:700 17px var(--body);color:var(--ink)}
+.ed-passo i{width:28px;height:28px;flex:0 0 auto;border-radius:50%;background:var(--g);color:var(--on-grad);display:inline-flex;align-items:center;justify-content:center;font:700 15px var(--body);font-style:normal}
+.ed-ajuda{color:var(--mut);font-size:14px;margin:0 0 10px}
+.ed-resumo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:8px 0}
+.ed-resumo div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 2px;text-align:center;font-size:11px;color:var(--mut)}
+.ed-resumo b{display:block;color:var(--ink);font-size:12px}
+.ed-resumo .tem{border-color:var(--terracotta-soft);color:var(--ink)}
+.ed-add-btn{width:100%;font:700 17px var(--body);color:var(--on-grad);background:var(--g);border:0;border-radius:14px;padding:16px;cursor:pointer;margin-top:12px}
+.ed-ok{background:rgba(87,204,153,.16);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 12px;margin:10px 0;font-size:14px;color:var(--ink)}
+.pick .add{flex:0 0 auto;font:700 13px var(--body);color:var(--on-grad);background:var(--g);border:0;border-radius:10px;padding:10px 12px;cursor:pointer}
+.pick .add.feito{background:var(--card-strong);color:var(--ink);border:1px solid var(--line)}
+.row .remover{flex:0 0 auto;font:600 12px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer}
+.aviso-plano{background:rgba(87,204,153,.16);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;margin:0 0 10px;font-size:14px;text-align:center}
 @media (max-width:430px){
  body{padding-left:12px;padding-right:12px}
  .logo{font-size:24px}
@@ -685,7 +728,6 @@ body.locked{overflow:hidden;height:100dvh}
   <button class="go" type="button" onclick="fecharIntro()">Entrar no treino</button>
  </div>
 </div>
-<input type="file" id="audio-picker" accept="audio/*,.mp3,.m4a,.aac,.ogg,.wav,.flac" multiple hidden onchange="carregarMusicasLocais(this.files)">
 <main id="app"></main>
 <div class="sessao" id="sessao" hidden></div>
 <div class="sessao" id="prever" hidden></div>
@@ -747,16 +789,19 @@ const PLANOS={
 };
 const NOMES=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
 
-/* ===== Rádios nacionais =====
-   Streams HTTPS diretos das emissoras (verificados em 2026-12-09).
+/* ===== Rádios só de música + fitness internacional =====
+   Streams HTTPS diretos (verificados em 2026-12-09).
    Se uma emissora mudar o endereço, a app mostra erro e não finge reprodução. */
 const MUSICAS=[
- {titulo:'Antena 1',estilo:'Rádio Nacional · RTP',src:'https://radiocast.rtp.pt/antena180a.mp3'},
- {titulo:'Antena 3',estilo:'Rádio Nacional · RTP',src:'https://radiocast.rtp.pt/antena380a.mp3'},
- {titulo:'RFM',estilo:'Rádio Nacional · Música',src:'https://23603.live.streamtheworld.com/RFMAAC.aac'},
- {titulo:'Rádio Comercial',estilo:'Rádio Nacional · Hits',src:'https://stream-icy.bauermedia.pt/comercial.aac'},
- {titulo:'M80 Rádio',estilo:'Rádio Nacional · Clássicos',src:'https://stream-icy.bauermedia.pt/m80.aac'},
- {titulo:'Renascença',estilo:'Rádio Nacional · Geral',src:'https://22593.live.streamtheworld.com/RADIO_RENASCENCAAAC.aac'}
+ {titulo:'Cidade FM',estilo:'PT · Hits',grupo:'Rádios PT · música',src:'https://stream-icy.bauermedia.pt/cidade.mp3'},
+ {titulo:'Orbital',estilo:'PT · Dance',grupo:'Rádios PT · música',src:'https://centova.radio.com.pt/proxy/401?mp=/stream'},
+ {titulo:'Antena 3',estilo:'PT · Alternativa',grupo:'Rádios PT · música',src:'https://radiocast.rtp.pt/antena380a.mp3'},
+ {titulo:'RFM',estilo:'PT · Hits',grupo:'Rádios PT · música',src:'https://23603.live.streamtheworld.com/RFMAAC.aac'},
+ {titulo:'Rádio Comercial',estilo:'PT · Hits',grupo:'Rádios PT · música',src:'https://stream-icy.bauermedia.pt/comercial.aac'},
+ {titulo:'M80 Rádio',estilo:'PT · Clássicos',grupo:'Rádios PT · música',src:'https://stream-icy.bauermedia.pt/m80.aac'},
+ {titulo:'Workout',estilo:'Alemanha · Fitness',grupo:'Fitness internacional',src:'https://workout-high.rautemusik.fm/?ref=radiobrowser'},
+ {titulo:'Fitness',estilo:'Croácia · Fitness',grupo:'Fitness internacional',src:'https://stream.otvoreni.hr/fitness'},
+ {titulo:'Hip Hop Workout',estilo:'EUA · Fitness',grupo:'Fitness internacional',src:'https://stream.revma.ihrhls.com/zc7785'}
 ];
 
 /* ===== Biblioteca de exercícios ===== */
@@ -932,7 +977,7 @@ function mont(){
 
 /* ===== Estado ===== */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let estado={plano:'esposa3010',feito:{},som:true,radio:false,faixa:0,introVista:false};
+let estado={plano:'esposa3010',feito:{},som:true,radio:false,faixa:0,faixaRadio:0,faixaFrequency:0,fonte:'radios',tema:'brasa',introVista:false};
 try{const g=JSON.parse(localStorage.getItem('treino-casa'));if(g&&(PLANOS[g.plano]||g.plano==='meu'))estado={...estado,...g}}catch(e){}
 /* Progresso antigo era só por data (partilhado entre planos): preservar
    à parte, sem o aplicar a nenhum plano, para não inventar progresso. */
@@ -940,6 +985,20 @@ if(estado.feito&&Object.keys(estado.feito).some(k=>!k.includes('|'))){
  estado.feitoLegado={...(estado.feitoLegado||{}),...Object.fromEntries(Object.entries(estado.feito).filter(([k])=>!k.includes('|')))};
  estado.feito=Object.fromEntries(Object.entries(estado.feito).filter(([k])=>k.includes('|')));
 }
+/* Estado antigo podia apontar para Antena 1/Renascença ou músicas locais:
+   normalizar fonte/faixa/tema para nunca partir o player. */
+if(estado.fonte!=='frequency')estado.fonte='radios';
+estado.faixaRadio=Number.isFinite(estado.faixaRadio)?estado.faixaRadio:(Number.isFinite(estado.faixa)?estado.faixa:0);
+estado.faixaFrequency=Number.isFinite(estado.faixaFrequency)?estado.faixaFrequency:0;
+estado.faixa=estado.fonte==='frequency'?estado.faixaFrequency:estado.faixaRadio;
+const TEMAS=[['brasa','Brasa','linear-gradient(135deg,#2ec4b6,#57cc99,#80ed99)'],['neon','Neon','linear-gradient(135deg,#00e5ff,#7c4dff,#ff5ce1)'],['inferno','Inferno','linear-gradient(135deg,#c1272d,#ff6b35,#ffd166)'],['oceano','Oceano','linear-gradient(135deg,#0077b6,#48cae4,#90e0ef)'],['afro','Afro Heat','linear-gradient(135deg,#e76f51,#f4a261,#e9c46a)'],['sol','Pôr do Sol','linear-gradient(135deg,#845ec2,#ff7b54,#ffd56b)'],['claro','Dia Claro','linear-gradient(135deg,#f4efe4,#3aa17e,#146c56)']];
+if(!TEMAS.some(t=>t[0]===estado.tema))estado.tema='brasa';
+function aplicarTema(){document.documentElement.dataset.theme=estado.tema;
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute('content',estado.tema==='claro'?'#f4efe4':'#0f232c')}
+function mudarTema(t){if(!TEMAS.some(x=>x[0]===t))return;estado.tema=t;guardar();aplicarTema();render()}
+function temasHTML(){const atual=TEMAS.find(t=>t[0]===estado.tema)||TEMAS[0];
+ return `<div class="temas" aria-label="Aparência"><span>Aparência</span><div class="tema-lista">${TEMAS.map(([id,nome,grad])=>`<button class="tema-btn" style="background:${grad}" onclick="mudarTema('${id}')" aria-pressed="${id===estado.tema}" aria-label="Tema ${nome}" title="${nome}"></button>`).join('')}</div><span class="tema-nome">${esc(atual[1])}</span></div>`}
 mont();
 const guardar=()=>{try{localStorage.setItem('treino-casa',JSON.stringify(estado))}catch(e){}};
 const pad=n=>String(n).padStart(2,'0'),chave=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -969,143 +1028,93 @@ function beep(freq=740,dur=0.14){if(!estado.som)return;try{
  o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+dur);
 }catch(e){}}
 
-/* ===== Música & Rádio (com memória guardada no browser via IndexedDB) ===== */
+/* ===== Música: rádios + Frequency (as tuas músicas) ===== */
 const audio=new Audio();
 audio.preload='metadata';
-let aTocando=false,aCarregar=false,listaAberta=false,audioErro='',musicasLocais=[],dbProm=null;
-function abrirDB(){
- if(dbProm)return dbProm;
- dbProm=new Promise((resolve,reject)=>{
-  try{
-   const req=indexedDB.open('brasa-musicas-db',1);
-   req.onupgradeneeded=e=>{
-    const db=e.target.result;
-    if(!db.objectStoreNames.contains('faixas'))db.createObjectStore('faixas',{keyPath:'id',autoIncrement:true});
-   };
-   req.onsuccess=()=>resolve(req.result);
-   req.onerror=()=>reject(req.error);
-  }catch(err){reject(err)}
- });
- return dbProm;
-}
-async function guardarMusicasNoDB(itens){
- try{
-  const db=await abrirDB();
-  const tx=db.transaction('faixas','readwrite');
-  const store=tx.objectStore('faixas');
-  for(const item of itens){store.add(item)}
-  await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
-  await lerMusicasDoDB(false);
+let aTocando=false,aCarregar=false,listaAberta=false,audioErro='';
+let musicasFrequency=[],freqCarregando=false;
+const FREQ_API='https://api.github.com/repos/claualves-cmd/Frequency/contents/music?ref=main';
+const FREQ_BASE='https://claualves-cmd.github.io/Frequency/music/';
+const FREQ_CACHE='brasa-frequency-catalogo-v1';
+function lerCacheFrequency(){
+ try{const c=JSON.parse(localStorage.getItem(FREQ_CACHE));
+  if(c&&Array.isArray(c.faixas))return c.faixas.filter(f=>f&&f.titulo&&f.src).map(f=>({titulo:String(f.titulo),estilo:'Frequency · as tuas músicas',src:String(f.src)}));
  }catch(e){}
+ return [];
 }
-async function lerMusicasDoDB(auto=false){
+musicasFrequency=lerCacheFrequency();
+function listaAtiva(){return estado.fonte==='frequency'?musicasFrequency:MUSICAS}
+function indiceAtual(){return estado.fonte==='frequency'?estado.faixaFrequency:estado.faixaRadio}
+function definirIndice(i){if(estado.fonte==='frequency')estado.faixaFrequency=i;else estado.faixaRadio=i;estado.faixa=i}
+function faixaAtual(){const lista=listaAtiva();if(!lista.length)return null;
+ const idx=((indiceAtual()||0)%lista.length+lista.length)%lista.length;definirIndice(idx);return lista[idx]||null}
+async function carregarFrequency(autoPlay=false){
+ estado.fonte='frequency';listaAberta=true;freqCarregando=true;audioErro='';guardar();pintarAudio();
  try{
-  const db=await abrirDB();
-  const tx=db.transaction('faixas','readonly');
-  const req=tx.objectStore('faixas').getAll();
-  const rows=await new Promise((res,rej)=>{req.onsuccess=()=>res(req.result||[]);req.onerror=()=>rej(req.error)});
-  musicasLocais.forEach(m=>{if(m.blobUrl)try{URL.revokeObjectURL(m.blobUrl)}catch(e){}});
-  rows.sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-PT'));
-  musicasLocais=rows.map(r=>{
-   const blob=r.blob instanceof Blob?r.blob:new Blob([r.blob],{type:r.mime||'audio/mpeg'});
-   const url=URL.createObjectURL(blob);
-   return {id:r.id,titulo:r.titulo,estilo:'Pasta guardada · '+Math.max(1,Math.round((r.size||blob.size)/1048576))+' MB',src:url,blobUrl:url,local:true};
-  });
-  if(musicasLocais.length){
-   estado.faixa=Math.min(estado.faixa||0,musicasLocais.length-1);
-   carregarFaixa(auto);
-  }else{pintarAudio()}
- }catch(e){pintarAudio()}
-}
-async function limparPastaGuardada(){
- try{
-  const db=await abrirDB();
-  const tx=db.transaction('faixas','readwrite');
-  tx.objectStore('faixas').clear();
-  await new Promise((res,rej)=>{tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
- }catch(e){}
- voltarRadios();
-}
-function listaAtiva(){return musicasLocais.length?musicasLocais:MUSICAS}
-function faixaAtual(){const lista=listaAtiva();if(!lista.length)return null;const idx=((estado.faixa||0)%lista.length+lista.length)%lista.length;estado.faixa=idx;return lista[idx]||null}
-function abrirPastaMusicas(){
- const inp=document.getElementById('audio-picker');
- if(inp){inp.value='';inp.click()}
-}
-async function carregarMusicasLocais(files){
- if(!files||!files.length)return;
- const arr=[...files].filter(f=>f.type.startsWith('audio/')||/\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name));
- if(!arr.length){audioErro='Nenhum ficheiro de áudio encontrado';pintarAudio();return}
- audioErro='A guardar músicas na pasta...';
- pintarAudio();
- const registos=arr.map(f=>({
-  titulo:f.name.replace(/\.[^.]+$/,''),
-  mime:f.type||'audio/mpeg',
-  size:f.size,
-  blob:f
- }));
- await guardarMusicasNoDB(registos);
- estado.faixa=0;
- listaAberta=true;
- audio.src='';
- carregarFaixa(true);
-}
-function voltarRadios(){
- musicasLocais.forEach(m=>{if(m.blobUrl)try{URL.revokeObjectURL(m.blobUrl)}catch(e){}});
- musicasLocais=[];
- estado.faixa=0;
- audio.pause();
- aTocando=false;aCarregar=false;
- audio.src='';
- audioErro='';
- pintarAudio();
-}
-function carregarFaixa(autoPlay=false){
- const m=faixaAtual();if(!m)return;
- audioErro='';
- if(!m.src){
-  aTocando=false;aCarregar=false;
-  audioErro='Stream ainda não configurado — carrega músicas da pasta 📁';
-  pintarAudio();
-  return;
+  const resp=await fetch(FREQ_API,{headers:{'Accept':'application/vnd.github+json'}});
+  if(!resp.ok)throw new Error('HTTP '+resp.status);
+  const dados=await resp.json();
+  if(!Array.isArray(dados))throw new Error('Resposta inesperada');
+  const faixas=dados
+   .filter(f=>f&&f.type==='file'&&/\.(mp3|m4a|aac|ogg|wav|flac)$/i.test(f.name||''))
+   .map(f=>({titulo:f.name.replace(/\.[^.]+$/,'').replace(/_/g,' ').trim(),estilo:'Frequency · as tuas músicas',src:FREQ_BASE+encodeURIComponent(f.name)}))
+   .sort((a,b)=>a.titulo.localeCompare(b.titulo,'pt-PT'));
+  if(!faixas.length)throw new Error('Sem músicas');
+  musicasFrequency=faixas;
+  try{localStorage.setItem(FREQ_CACHE,JSON.stringify({guardadoEm:Date.now(),faixas:faixas.map(f=>({titulo:f.titulo,src:f.src}))}))}catch(e){}
+  freqCarregando=false;audioErro='';
+  if(estado.faixaFrequency>=musicasFrequency.length)estado.faixaFrequency=0;
+  estado.faixa=estado.faixaFrequency;guardar();
+  if(autoPlay)carregarFaixa(true);else pintarAudio();
+ }catch(e){
+  freqCarregando=false;
+  if(!musicasFrequency.length)musicasFrequency=lerCacheFrequency();
+  if(musicasFrequency.length){
+   audioErro='Sem ligação — a mostrar a lista guardada da Frequency';
+   if(autoPlay)carregarFaixa(true);else pintarAudio();
+  }else{
+   audioErro='Não foi possível carregar a Frequency — tenta Atualizar';
+   pintarAudio();
+  }
  }
- const alvo=m.local?m.src:new URL(m.src,location.href).href;
- if(audio.src!==alvo){audio.src=m.src}
+}
+function abrirFrequency(){if(estado.fonte==='frequency'&&musicasFrequency.length){listaAberta=true;pintarAudio();return}carregarFrequency(false)}
+function voltarRadios(){estado.fonte='radios';estado.faixa=estado.faixaRadio;audioErro='';guardar();pintarAudio()}
+function carregarFaixa(autoPlay=false){
+ const m=faixaAtual();if(!m){pintarAudio();return}
+ audioErro='';
+ if(!m.src){aTocando=false;aCarregar=false;audioErro='Stream indisponível — escolhe outra faixa';pintarAudio();return}
+ const alvo=new URL(m.src,location.href).href;
+ if(audio.src!==alvo)audio.src=m.src;
  guardar();
  if(autoPlay){
   aCarregar=true;audioErro='';pintarAudio();
-  audio.play().then(()=>{aTocando=true;aCarregar=false;audioErro='';pintarAudio()}).catch(()=>{aTocando=false;aCarregar=false;audioErro=m.local?'Não foi possível tocar este ficheiro':'Não foi possível ligar ao stream — tenta novamente';pintarAudio()});
- }else{pintarAudio()}
+  audio.play().then(()=>{aTocando=true;aCarregar=false;audioErro='';pintarAudio()})
+   .catch(()=>{aTocando=false;aCarregar=false;audioErro=estado.fonte==='frequency'?'Não foi possível tocar esta música da Frequency':'Não foi possível ligar à rádio — tenta novamente';pintarAudio()});
+ }else pintarAudio();
 }
 function alternarPlay(){
+ if(estado.fonte==='frequency'&&!musicasFrequency.length){carregarFrequency(true);return}
  const m=faixaAtual();if(!m)return;
  if(!audio.paused&&aTocando){audio.pause();aTocando=false;pintarAudio();return}
  carregarFaixa(true);
 }
 function proximaFaixa(aleatorio=false){
- const lista=listaAtiva();
- if(!lista.length)return;
- if(aleatorio&&lista.length>1){
-  let prox=estado.faixa;
-  while(prox===estado.faixa)prox=Math.floor(Math.random()*lista.length);
-  estado.faixa=prox;
- }else{estado.faixa=(estado.faixa+1)%lista.length}
- audio.src='';
- carregarFaixa(aTocando||estado.radio);
+ const lista=listaAtiva();if(!lista.length)return;
+ let prox=indiceAtual();
+ if(aleatorio&&lista.length>1){while(prox===indiceAtual())prox=Math.floor(Math.random()*lista.length)}
+ else prox=(indiceAtual()+1)%lista.length;
+ definirIndice(prox);audio.src='';
+ carregarFaixa(aTocando||estado.radio||estado.fonte==='frequency');
 }
-function escolherFaixa(i){
- estado.faixa=i;audio.src='';
- carregarFaixa(true);
-}
+function escolherFaixa(i){definirIndice(i);audio.src='';carregarFaixa(true)}
 function alternarRadio(){
- estado.radio=!estado.radio;
- guardar();
- if(estado.radio&&(!aTocando||audio.paused))carregarFaixa(true);
- else pintarAudio();
+ estado.radio=!estado.radio;guardar();
+ if(estado.radio&&(!aTocando||audio.paused))carregarFaixa(true);else pintarAudio();
 }
 function alternarLista(){listaAberta=!listaAberta;pintarAudio()}
 audio.addEventListener('ended',()=>{
- if(estado.radio||musicasLocais.length>1){proximaFaixa(estado.radio)}
+ if(estado.fonte==='frequency'||estado.radio)proximaFaixa(estado.radio);
  else{aTocando=false;pintarAudio()}
 });
 audio.addEventListener('pause',()=>{if(!audio.ended){aTocando=false;aCarregar=false;pintarAudio()}});
@@ -1114,33 +1123,49 @@ audio.addEventListener('waiting',()=>{if(aTocando||aCarregar){aCarregar=true;pin
 audio.addEventListener('playing',()=>{aTocando=true;aCarregar=false;audioErro='';pintarAudio()});
 audio.addEventListener('error',()=>{if(audio.getAttribute('src')){aTocando=false;aCarregar=false;audioErro='Erro ao ligar ao áudio — tenta novamente ou escolhe outra faixa';pintarAudio()}});
 
-function playerHTML(compact=false){
+function listaHTML(){
  const lista=listaAtiva();
+ const freq=estado.fonte==='frequency';
+ let corpo='';
+ if(freq&&freqCarregando&&!lista.length)corpo='<div class="mvazio">⏳ A carregar as tuas músicas da Frequency…</div>';
+ else if(freq&&!lista.length)corpo='<div class="mvazio">Ainda não há músicas da Frequency carregadas. Toca em Atualizar.</div>';
+ else if(freq)corpo=lista.map((x,i)=>`<button class="mitem ${i===estado.faixaFrequency?'act':''}" onclick="escolherFaixa(${i})"><span><b>${esc(x.titulo)}</b></span><small>Frequency</small></button>`).join('');
+ else{
+  let grupo='';
+  corpo=lista.map((x,i)=>{
+   const cab=x.grupo&&x.grupo!==grupo?`<div class="mgrupo">${esc(x.grupo)}</div>`:'';
+   grupo=x.grupo||grupo;
+   return cab+`<button class="mitem ${i===estado.faixaRadio?'act':''}" onclick="escolherFaixa(${i})"><span><b>${esc(x.titulo)}</b></span><small>${esc(x.estilo)}</small></button>`;
+  }).join('');
+ }
+ return `<div class="mlist">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:2px 6px 6px;font-size:12px;color:var(--mut)">
+   <span>${freq?`Frequency · as tuas músicas (${lista.length})`:'Rádios de música'}</span>
+   <div style="display:flex;gap:6px;flex-wrap:wrap">
+    ${freq?`<button class="mbtn" style="height:28px;font-size:12px" onclick="carregarFrequency(false)">↻ Atualizar Frequency</button><button class="mbtn" style="height:28px;font-size:12px" onclick="voltarRadios()">📻 Rádios</button>`
+          :`<button class="mbtn" style="height:28px;font-size:12px" onclick="abrirFrequency()">🎧 Frequency</button>`}
+   </div>
+  </div>${corpo}</div>`;
+}
+function playerHTML(compact=false){
  const m=faixaAtual();
- if(!m)return '';
- const semStream=!m.src;
+ const freq=estado.fonte==='frequency';
+ const titulo=m?m.titulo:(freq?'Frequency':'Rádios');
+ const estilo=m?m.estilo:(freq?(freqCarregando?'A carregar as tuas músicas…':'As tuas músicas'):'Música para treinar');
  return `<div class="mbar ${compact?'compact':''}" data-mbar>
   <div class="mtop">
-   <div class="mtrack"><b>${esc(m.titulo)}</b><small>${esc(m.estilo)}${semStream?' · sem stream':''}</small></div>
-   <div class="mstatus" role="status" aria-live="polite">${aCarregar?'⏳ A ligar…':esc(audioErro)}</div>
+   <div class="mtrack"><b>${esc(titulo)}</b><small>${esc(estilo)}</small></div>
+   <div class="mstatus" role="status" aria-live="polite">${freqCarregando?'⏳ A carregar a Frequency…':aCarregar?'⏳ A ligar…':esc(audioErro)}</div>
    <div class="mcontrols">
     <button class="mbtn play" onclick="alternarPlay()" aria-label="${aTocando?'Pausar música':'Tocar música'}">${aCarregar?'⏳ A ligar':aTocando?'❚❚ Pausa':'▶ Tocar'}</button>
-    <button class="mbtn" onclick="abrirPastaMusicas()" title="Carregar músicas do dispositivo">📁 Pasta</button>
+    ${freq?`<button class="mbtn" onclick="voltarRadios()" title="Voltar às rádios">📻 Rádios</button>`
+          :`<button class="mbtn" onclick="abrirFrequency()" title="Ouvir as tuas músicas da Frequency">🎧 Frequency</button>`}
     <button class="mbtn ${estado.radio?'on':''}" onclick="alternarRadio()" aria-pressed="${estado.radio}" title="Modo aleatório / contínuo">🔀 Aleatório</button>
     <button class="mbtn" onclick="proximaFaixa(estado.radio)" aria-label="Faixa seguinte">⏭ Seguinte</button>
     ${compact?'':`<button class="mbtn" onclick="alternarLista()" aria-expanded="${listaAberta}" aria-label="Lista de músicas">♪ Lista</button>`}
    </div>
   </div>
-  ${(!compact&&listaAberta)?`<div class="mlist">
-   <div style="display:flex;justify-content:space-between;align-items:center;padding:2px 6px 6px;font-size:12px;color:var(--mut)">
-    <span>${musicasLocais.length?`A tua pasta (${musicasLocais.length} músicas)`:'Rádios nacionais'}</span>
-    <div style="display:flex;gap:6px">
-     ${musicasLocais.length?`<button class="mbtn" style="height:28px;font-size:12px" onclick="voltarRadios()">Rádios</button><button class="mbtn" style="height:28px;font-size:12px" onclick="limparPastaGuardada()">Limpar</button>`:''}
-     <button class="mbtn" style="height:28px;font-size:12px" onclick="abrirPastaMusicas()">+ Carregar</button>
-    </div>
-   </div>
-   ${lista.map((x,i)=>`<button class="mitem ${i===estado.faixa?'act':''}" onclick="escolherFaixa(${i})"><span><b>${esc(x.titulo)}</b></span><small>${x.src?esc(x.estilo):'sem stream'}</small></button>`).join('')}
-  </div>`:''}
+  ${(!compact&&listaAberta)?listaHTML():''}
  </div>`;
 }
 function pintarAudio(){
@@ -1180,6 +1205,7 @@ function saudacao(){const hr=new Date().getHours();
  if(hr>=12&&hr<19)return['🌤️','Boa tarde'];
  if(hr>=19&&hr<23)return['🌙','Boa noite'];
  return['🌙','Boa noite']}
+let avisoPlano='';
 function render(){const h=zonas(),t=treino(sel),c=cont(sel);const [sIc,sTxt]=saudacao();
  const total=PLANOS[estado.plano].dias.filter(Boolean).length,feitos=dias.filter((_,i)=>completo(i)).length;
  const nome=dias[sel].toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
@@ -1187,6 +1213,8 @@ function render(){const h=zonas(),t=treino(sel),c=cont(sel);const [sIc,sTxt]=sau
  <div class="top"><div class="logo">BRASA <span class="dawn-tag">${sIc} ${sTxt}</span></div><select aria-label="Plano" onchange="mudaPlano(this.value)">${Object.entries(PLANOS).map(([k,p])=>`<option value="${k}" ${k===estado.plano?'selected':''}>${esc(p.nome)}</option>`).join('')}</select><button class="x" onclick="abrirEditor()" aria-label="Criar o meu plano">✏️</button></div>
  <section class="corpo">${corpoSVG(h)}<div class="chips">${Object.keys(h).map(z=>`<span class="chip">${esc(z)} <b>${Math.round(h[z]*100)}%</b></span>`).join('')}</div></section>
  <p class="sub">${sTxt} · ${feitos} de ${total} treinos concluídos esta semana · <button class="mbtn" style="height:28px" onclick="repetirIntro()">↻ Rever intro</button></p>
+ ${avisoPlano?`<p class="aviso-plano" role="status">${esc(avisoPlano)}</p>`:''}
+ ${temasHTML()}
  ${playerHTML(false)}
  <nav class="week">${dias.map((d,i)=>`<button class="day ${treino(i)?'t':''} ${completo(i)?'f':''} ${i===sel?'sel':''}" onclick="sel=${i};render()" aria-label="${NOMES[i]} ${d.getDate()}"><small>${NOMES[i]}</small><b>${d.getDate()}</b><i></i></button>`).join('')}</nav>
  <section class="card">${t?`<h2>${esc(t[0])}</h2><p class="d">${esc(nome)} · ${t[1].length} exercícios</p>
@@ -1294,31 +1322,77 @@ function contagem(s){
 function feita(){clearInterval(tm);pausado=false;const [j,k]=S.p[S.i],t=S.t[1],f=estado.feito[S.key]||(estado.feito[S.key]=t.map(()=>0));
  f[j]=Math.min(t[j].s,(f[j]||0)+1);guardar(); /* saltar não conta como feita */S.i++;if(S.i>=S.n){S.fase='fim'}else{S.fase='rest';S.rest=t[j].d||30}mostrar()}
 
-/* ===== Editor do meu plano ===== */
+/* ===== Editor do meu plano: fluxo óbvio em 3 passos ===== */
 const $e=document.getElementById('editor');let ed={};
-function abrirEditor(){if(!estado.meu)estado.meu={dias:NOMES.map(n=>({n:'Treino '+n,ex:[]}))};ed={dia:sel,cat:'Pernas',add:false,planoAnterior:estado.plano};$e.hidden=false;atualizarBloqueio();edR()}
+const NOMES_L=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+function abrirEditor(){if(!estado.meu)estado.meu={dias:NOMES.map(n=>({n:'Treino '+n,ex:[]}))};
+ ed={dia:sel,cat:'Pernas',add:false,planoAnterior:estado.plano,ultimo:''};
+ $e.hidden=false;atualizarBloqueio();edR()}
+function edResumo(){
+ const total=estado.meu.dias.reduce((a,d)=>a+d.ex.length,0);
+ const diasTreino=estado.meu.dias.filter(d=>d.ex.length).length;
+ return `<div class="ed-resumo" aria-label="Resumo da semana">${estado.meu.dias.map((d,i)=>`<div class="${d.ex.length?'tem':''}"><b>${NOMES[i]}</b>${d.ex.length?d.ex.length+' ex.':'descanso'}</div>`).join('')}</div>
+ <p class="ed-ajuda">A tua semana: <b>${diasTreino} ${diasTreino===1?'dia':'dias'} de treino</b> · ${total} ${total===1?'exercício':'exercícios'} no total. As alterações ficam guardadas automaticamente.</p>`;
+}
 function edR(){guardar();const D=estado.meu.dias[ed.dia],cats=[...new Set(LIB.map(l=>l[1]))];
  const diaNome=dias[ed.dia].toLocaleDateString('pt-PT',{weekday:'long',day:'numeric',month:'long'});
- $e.innerHTML=`<div class="bar"><button class="x" onclick="edFim()" aria-label="Concluir">✓</button><b style="flex:1;font:600 20px var(--head);color:var(--ink);text-align:left">O meu plano · ${NOMES[ed.dia]}</b></div>
- <nav class="week" style="margin:14px auto">${estado.meu.dias.map((d,i)=>`<button class="day ${d.ex.length?'t':''} ${i===ed.dia?'sel':''}" aria-pressed="${i===ed.dia}" aria-label="Editar ${NOMES[i]}" onclick="ed.dia=${i};ed.add=false;edR()"><small>${NOMES[i]}</small><i></i></button>`).join('')}</nav>
- <p class="ed-banner">A editar: <b>${esc(diaNome)}</b>${ed.dia===sel?' (dia selecionado no ecrã principal)':''}. Estás a editar <b>O meu plano</b>; as alterações abaixo são só deste dia.</p>
- <input class="inp" value="${esc(D.n)}" oninput="estado.meu.dias[ed.dia].n=this.value" aria-label="Nome do treino">
- ${D.ex.length?D.ex.map((e,j)=>`<div class="row"><div class="ic">${ICO[e.n]||'🏃'}</div><div><b>${esc(e.n)}</b>
-  <div class="sts"><span>Séries <button onclick="edAj(${j},'s',-1)">−</button><b>${e.s}</b><button onclick="edAj(${j},'s',1)">+</button></span>
-  <span>${TEMPO[e.n]?'Seg':'Reps'} <button onclick="edAj(${j},'v',-${TEMPO[e.n]?5:1})">−</button><b>${e.v}</b><button onclick="edAj(${j},'v',${TEMPO[e.n]?5:1})">+</button></span>
-  <span>Pausa <button onclick="edAj(${j},'d',-15)">−</button><b>${e.d||30}s</b><button onclick="edAj(${j},'d',15)">+</button></span></div></div>
-  <button class="x" onclick="preverExercicio('${esc(e.n)}','${esc(e.s+' × '+e.v+(TEMPO[e.n]?' segundos':' repetições'))}')" aria-label="Pré-visualizar ${esc(e.n)}">👁</button>
-  <button class="x" onclick="edDel(${j})" aria-label="Remover">✕</button></div>`).join(''):'<div class="rest">Sem exercícios: este dia fica de descanso.</div>'}
- <button class="go" style="margin-top:14px" onclick="ed.add=!ed.add;edR()">${ed.add?'Fechar lista':'+ Adicionar exercício'}</button>
- ${ed.add?`<div class="chips" style="margin:12px 0">${cats.map((c,ci)=>`<button class="chip btn ${c===ed.cat?'on':''}" onclick="ed.cat=cats[${ci}];edR()">${esc(c)}</button>`).join('')}</div>
- ${LIB.filter(l=>l[1]===ed.cat).map(l=>`<div class="pick"><button style="all:unset;display:flex;align-items:center;gap:10px;flex:1;cursor:pointer" onclick="edAdd('${esc(l[0])}')"><span class="ic">${l[3]}</span><span>${esc(l[0])}<br><small style="margin-left:0">${l[4]?'por tempo':'repetições'}</small></span></button><button class="x" onclick="preverExercicio('${esc(l[0])}','${esc(l[4]?'Por tempo':'Por repetições')}')" aria-label="Pré-visualizar ${esc(l[0])}">👁</button></div>`).join('')}`:''}`}
+ $e.innerHTML=`<div class="bar" style="width:min(560px,100%);align-self:center">
+   <button class="mbtn" onclick="edVoltar()" aria-label="Voltar sem terminar">← Voltar</button>
+   <span class="ed-titulo">Fazer o meu plano</span></div>
+ <div class="ed-conteudo">
+  <h3 class="ed-passo"><i>1</i> Escolhe o dia</h3>
+  <nav class="week" style="margin:8px auto">${estado.meu.dias.map((d,i)=>`<button class="day ${d.ex.length?'t':''} ${i===ed.dia?'sel':''}" aria-pressed="${i===ed.dia}" aria-label="Editar ${NOMES_L[i]}" onclick="ed.dia=${i};ed.add=false;ed.ultimo='';edR()"><small>${NOMES[i]}</small><b>${d.ex.length||'–'}</b><i></i></button>`).join('')}</nav>
+  ${edResumo()}
+  <h3 class="ed-passo"><i>2</i> Adiciona exercícios a ${esc(NOMES_L[ed.dia])}</h3>
+  <p class="ed-ajuda">Estás a editar <b>${esc(diaNome)}</b> — ${NOMES_L[ed.dia]}: <b>${D.ex.length} ${D.ex.length===1?'exercício':'exercícios'}</b>.</p>
+  <label style="display:block;font-size:13px;color:var(--mut);margin-bottom:4px" for="ed-nome">Nome deste treino (opcional)</label>
+  <input class="inp" id="ed-nome" value="${esc(D.n)}" oninput="estado.meu.dias[ed.dia].n=this.value;guardar()" aria-label="Nome do treino">
+  ${ed.ultimo?`<p class="ed-ok" role="status">Adicionado ✓ <b>${esc(ed.ultimo)}</b> — ${NOMES_L[ed.dia]}: ${D.ex.length} ${D.ex.length===1?'exercício':'exercícios'}.</p>`:''}
+  ${D.ex.length?D.ex.map((e,j)=>`<div class="row"><div class="ic">${ICO[e.n]||'🏃'}</div><div><b>${esc(e.n)}</b>
+   <div class="sts"><span>Séries <button onclick="edAj(${j},'s',-1)" aria-label="Menos séries">−</button><b>${e.s}</b><button onclick="edAj(${j},'s',1)" aria-label="Mais séries">+</button></span>
+   <span>${TEMPO[e.n]?'Segundos':'Repetições'} <button onclick="edAj(${j},'v',-${TEMPO[e.n]?5:1})" aria-label="Diminuir">−</button><b>${e.v}</b><button onclick="edAj(${j},'v',${TEMPO[e.n]?5:1})" aria-label="Aumentar">+</button></span>
+   <span>Pausa <button onclick="edAj(${j},'d',-15)" aria-label="Menos pausa">−</button><b>${e.d||30}s</b><button onclick="edAj(${j},'d',15)" aria-label="Mais pausa">+</button></span></div></div>
+   <button class="remover" onclick="preverExercicio('${esc(e.n)}','${esc(e.s+' × '+e.v+(TEMPO[e.n]?' segundos':' repetições'))}')" aria-label="Ver como se faz ${esc(e.n)}">👁 Ver</button>
+   <button class="remover" onclick="edDel(${j})" aria-label="Remover ${esc(e.n)}">✕ Remover</button></div>`).join('')
+  :'<div class="rest">Este dia ainda não tem exercícios. Toca em <b>+ Adicionar exercício</b> e escolhe um da lista. Se não adicionares nenhum, fica dia de descanso.</div>'}
+  <button class="ed-add-btn" onclick="ed.add=!ed.add;edR()" aria-expanded="${ed.add}">${ed.add?'Fechar lista de exercícios':'+ Adicionar exercício'}</button>
+  ${ed.add?`<h4 style="margin:16px 0 4px;font:700 16px var(--body)">Escolhe um exercício</h4>
+   <p class="ed-ajuda">Escolhe primeiro a parte do corpo, depois toca em <b>Adicionar</b>. Podes adicionar vários seguidos.</p>
+   <div class="chips" style="margin:8px 0;justify-content:flex-start">${cats.map(c=>`<button class="chip btn ${c===ed.cat?'on':''}" aria-pressed="${c===ed.cat}" onclick="ed.cat='${esc(c)}';edR()">${esc(c)}</button>`).join('')}</div>
+   ${LIB.filter(l=>l[1]===ed.cat).map(l=>{const ja=D.ex.some(e=>e.n===l[0]);
+    return `<div class="pick"><span class="ic">${l[3]}</span><span style="flex:1;min-width:0"><b>${esc(l[0])}</b><br><small style="margin-left:0">${l[4]?'por tempo · 3 × 30 segundos':'repetições · 3 × 12'}</small></span>
+    <button class="remover" onclick="preverExercicio('${esc(l[0])}','${esc(l[4]?'Por tempo':'Por repetições')}')" aria-label="Ver como se faz ${esc(l[0])}">👁 Ver</button>
+    <button class="add ${ja&&ed.ultimo===l[0]?'feito':''}" onclick="edAdd('${esc(l[0])}')" aria-label="Adicionar ${esc(l[0])} a ${NOMES_L[ed.dia]}">${ja&&ed.ultimo===l[0]?'Adicionado ✓':'+ Adicionar'}</button></div>`}).join('')}`:''}
+  <h3 class="ed-passo"><i>3</i> Termina e guarda</h3>
+  <p class="ed-ajuda">Quando a semana estiver como queres, toca no botão verde aqui em baixo. Não precisas de fazer mais nada: o plano fica guardado e passa a ser o plano ativo.</p>
+ </div>
+ <div class="ed-foot">
+  <button class="go" onclick="edFim()">✓ Terminar e guardar plano</button>
+  <button class="sec" onclick="edVoltar()">Voltar sem terminar</button>
+ </div>`}
 function edAj(j,k,dl){const e=estado.meu.dias[ed.dia].ex[j];
  if(k==='d'){e.d=Math.max(0,Math.min(180,(e.d||30)+dl));edR();return}
  const mn=k==='s'?1:TEMPO[e.n]?5:1,mx=k==='s'?8:99;
  e[k]=Math.max(mn,Math.min(mx,e[k]+dl));edR()}
-function edAdd(n){estado.meu.dias[ed.dia].ex.push({n,s:3,v:TEMPO[n]?30:12,d:TEMPO[n]?30:45});edR()}
-function edDel(j){estado.meu.dias[ed.dia].ex.splice(j,1);edR()}
-function edFim(){$e.hidden=true;const temExercicios=estado.meu.dias.some(d=>d.ex.length);estado.plano=temExercicios?'meu':(ed.planoAnterior||'meu');sel=ed.dia;mont();guardar();atualizarBloqueio();render()}
+function edAdd(n){estado.meu.dias[ed.dia].ex.push({n,s:3,v:TEMPO[n]?30:12,d:TEMPO[n]?30:45});ed.ultimo=n;edR()}
+function edDel(j){const removido=estado.meu.dias[ed.dia].ex[j];estado.meu.dias[ed.dia].ex.splice(j,1);if(removido&&ed.ultimo===removido.n)ed.ultimo='';edR()}
+function edFechar(aviso){$e.hidden=true;sel=ed.dia;mont();guardar();atualizarBloqueio();
+ avisoPlano=aviso;render();
+ setTimeout(()=>{if(avisoPlano===aviso){avisoPlano='';if($e.hidden)render()}},6000)}
+function edVoltar(){estado.plano=ed.planoAnterior||estado.plano;
+ edFechar('Alterações guardadas. Podes continuar a fazer o teu plano quando quiseres.')}
+function edFim(){
+ const total=estado.meu.dias.reduce((a,d)=>a+d.ex.length,0);
+ if(!total){
+  if(!confirm('O teu plano ainda não tem exercícios, por isso fica sem treinos.\n\nTerminar na mesma e voltar ao plano anterior?'))return;
+  estado.plano=ed.planoAnterior||'meu';
+  edFechar('Plano guardado sem exercícios — continua ativo o plano anterior.');
+  return;
+ }
+ estado.plano='meu';
+ const diasTreino=estado.meu.dias.filter(d=>d.ex.length).length;
+ edFechar(`✓ Plano guardado e ativo: ${diasTreino} ${diasTreino===1?'dia':'dias'} de treino, ${total} ${total===1?'exercício':'exercícios'}. Bom treino!`);
+}
 
 /* ===== Pré-visualização ao vivo do bonequinho ===== */
 let pRaf=null;
@@ -1419,9 +1493,10 @@ function iniciarIntro(){
  /* sem fecho automático na primeira visita */
 }
 
+aplicarTema();
 render();
 iniciarIntro();
-lerMusicasDoDB(false);
+if(estado.fonte==='frequency')carregarFrequency(false);
 </script>
 </body>
 </html>
