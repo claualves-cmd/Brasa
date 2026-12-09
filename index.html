@@ -673,6 +673,20 @@ html[data-theme="claro"]{color-scheme:light;--bg:#f4efe4;--bg-soft:#fffdf6;--car
 .pick .add.feito{background:var(--card-strong);color:var(--ink);border:1px solid var(--line)}
 .row .remover{flex:0 0 auto;font:600 12px var(--body);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer}
 .aviso-plano{background:rgba(87,204,153,.16);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 13px;margin:0 0 10px;font-size:14px;text-align:center}
+
+/* Cartão do editor: linhas separadas, sem sobreposição em telemóvel */
+.ed-ex{display:block;padding:14px 0;border-top:1px solid var(--line)}
+.ed-ex-top{display:flex;align-items:center;gap:10px;min-width:0}
+.ed-ex-top .ic{flex:0 0 42px;width:42px;height:42px}
+.ed-ex-top b{flex:1;min-width:0;font-size:17px;line-height:1.25;overflow-wrap:anywhere}
+.ed-ex .sts{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0 0}
+.ed-ex .sts span{display:grid;grid-template-columns:minmax(92px,1fr) 42px 42px 42px;align-items:center;gap:8px;font-size:14px}
+.ed-ex .sts button{width:42px;height:42px}
+.ed-ex .sts b{text-align:center}
+.ed-ex-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.ed-ex-acoes .remover{width:100%;min-height:44px;font-size:14px;font-weight:700}
+.pick{flex-wrap:wrap}.pick .remover,.pick .add{min-height:42px}
+@media (min-width:520px){.ed-ex .sts{grid-template-columns:repeat(3,minmax(0,1fr))}.ed-ex .sts span{grid-template-columns:1fr 36px 34px 36px}.ed-ex .sts button{width:36px;height:38px}}
 @media (max-width:430px){
  body{padding-left:12px;padding-right:12px}
  .logo{font-size:24px}
@@ -1352,12 +1366,12 @@ function edR(){guardar();const D=estado.meu.dias[ed.dia],cats=[...new Set(LIB.ma
   <label style="display:block;font-size:13px;color:var(--mut);margin-bottom:4px" for="ed-nome">Nome deste treino (opcional)</label>
   <input class="inp" id="ed-nome" value="${esc(D.n)}" oninput="estado.meu.dias[ed.dia].n=this.value;guardar()" aria-label="Nome do treino">
   ${ed.ultimo?`<p class="ed-ok" role="status">Adicionado ✓ <b>${esc(ed.ultimo)}</b> — ${NOMES_L[ed.dia]}: ${D.ex.length} ${D.ex.length===1?'exercício':'exercícios'}.</p>`:''}
-  ${D.ex.length?D.ex.map((e,j)=>`<div class="row"><div class="ic">${ICO[e.n]||'🏃'}</div><div><b>${esc(e.n)}</b>
+  ${D.ex.length?D.ex.map((e,j)=>`<div class="ed-ex"><div class="ed-ex-top"><div class="ic">${ICO[e.n]||'🏃'}</div><b>${esc(e.n)}</b></div>
    <div class="sts"><span>Séries <button onclick="edAj(${j},'s',-1)" aria-label="Menos séries">−</button><b>${e.s}</b><button onclick="edAj(${j},'s',1)" aria-label="Mais séries">+</button></span>
    <span>${TEMPO[e.n]?'Segundos':'Repetições'} <button onclick="edAj(${j},'v',-${TEMPO[e.n]?5:1})" aria-label="Diminuir">−</button><b>${e.v}</b><button onclick="edAj(${j},'v',${TEMPO[e.n]?5:1})" aria-label="Aumentar">+</button></span>
-   <span>Pausa <button onclick="edAj(${j},'d',-15)" aria-label="Menos pausa">−</button><b>${e.d||30}s</b><button onclick="edAj(${j},'d',15)" aria-label="Mais pausa">+</button></span></div></div>
-   <button class="remover" onclick="preverExercicio('${esc(e.n)}','${esc(e.s+' × '+e.v+(TEMPO[e.n]?' segundos':' repetições'))}')" aria-label="Ver como se faz ${esc(e.n)}">👁 Ver</button>
-   <button class="remover" onclick="edDel(${j})" aria-label="Remover ${esc(e.n)}">✕ Remover</button></div>`).join('')
+   <span>Pausa <button onclick="edAj(${j},'d',-15)" aria-label="Menos pausa">−</button><b>${e.d||30}s</b><button onclick="edAj(${j},'d',15)" aria-label="Mais pausa">+</button></span></div>
+   <div class="ed-ex-acoes"><button class="remover" onclick="preverExercicio('${esc(e.n)}','${esc(e.s+' × '+e.v+(TEMPO[e.n]?' segundos':' repetições'))}')" aria-label="Ver como se faz ${esc(e.n)}">👁 Ver exercício</button>
+   <button class="remover" onclick="edDel(${j})" aria-label="Remover ${esc(e.n)}">✕ Remover</button></div></div>`).join('')
   :'<div class="rest">Este dia ainda não tem exercícios. Toca em <b>+ Adicionar exercício</b> e escolhe um da lista. Se não adicionares nenhum, fica dia de descanso.</div>'}
   <button class="ed-add-btn" onclick="ed.add=!ed.add;edR()" aria-expanded="${ed.add}">${ed.add?'Fechar lista de exercícios':'+ Adicionar exercício'}</button>
   ${ed.add?`<h4 style="margin:16px 0 4px;font:700 16px var(--body)">Escolhe um exercício</h4>
